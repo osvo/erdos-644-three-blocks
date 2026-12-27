@@ -52,3 +52,13 @@ We first tested the necessary conditions using exact linear real arithmetic. The
 A reviewer found an incorrect intermediate estimate for the first load in the reverse direction. The proof now uses the assumption $h<c-x+5$ directly. It implies $x+h+a_1<5+c+a_1$, so row II works when $c+a_1\le21$. Otherwise row IV applies. The [direction check](unrestricted/direction.py) tests both alternatives.
 
 The conjectured coefficient is $3/4$. Moving below $26/31$ by just rescaling encounters a boundary at $2X+Y=3$, $X=Y=1$ in the current units. The restriction on the union of a test triple and the disjunctions from the second reply then lose their margins at the same time. A further question is whether the actual test edges carry additional constraints beyond their scalar intersection sizes.
+
+## Coordinated tests at 57/68
+
+The [fourth paper](offsets/offsets.pdf) gives an unrestricted bound of $\lceil57k/68\rceil+1$. We asked how close a new edge could come to filling both of two prescribed intersections. Cutting the two sides unequally gives a narrower forbidden interval for the size of an intersection. In Lemma 12 we use this interval to keep one private region available during a balancing argument. If one of the three colour tests fails, the reply would have another intersection strictly inside the forbidden interval.
+
+Changing the numerical scale alone left compatible profiles of intersection sizes. In one limiting profile, with edge size 93 and candidate cut size 78, the three initial doubles were 37, 34 and 23. An exploratory search over queries and permitted block assignments suggested using the same new edge in three tests. We coordinated the intervals on the smallest double so that two replies use disjoint parts, while a third overlaps selected parts of both. The final two assignments can be checked directly from the masks in Lemma 14.
+
+A review caught a nonintegral point count in the repeated test of Lemma 6. Its last cut now uses a ceiling, which leaves the total below $57N+2$. The [certificate](offsets/certificates.json) and the [independent symbolic check](offsets/crosscheck.py) concern the last system of necessary inequalities. A feasible relaxation at a smaller coefficient would not by itself give a counterexample.
+
+A next question is how much more can be learned by tracking the joint intersections of all three replies and their common test edge, instead of projecting onto the individual sets of four or five anchors.

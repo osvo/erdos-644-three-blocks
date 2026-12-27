@@ -4,6 +4,18 @@ Juan Camilo Osorio Oviedo · Research notes and reproducible checks
 
 ## Arbitrary families
 
+[**A 57/68 bound for seven-edge transversals**](offsets/offsets.pdf) · [Proof and code](offsets/)
+
+If every seven or fewer edges of a $k$-uniform hypergraph admit a transversal of size at most two, the entire family satisfies
+
+$$
+\tau(\mathcal H)\le\left\lceil\frac{57k}{68}\right\rceil+1.
+$$
+
+The new paper improves the coefficient of the preceding result by $1/2108$. Section 6 uses 241 exact integer sums to exclude all 1,935,360 choices in the final system. The [verifier](offsets/check.py) uses only the Python standard library. The conjectured asymptotic coefficient $3/4$ and the general question on limits remain open in this work.
+
+## Previous unrestricted bound
+
 [**A 26/31 bound for seven-edge transversals**](unrestricted/unrestricted.pdf) · [Proof and code](unrestricted/)
 
 If every seven or fewer edges of a $k$-uniform hypergraph are met by at most two points, then
