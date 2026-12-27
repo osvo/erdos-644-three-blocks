@@ -1,0 +1,51 @@
+# Seven edges in three arbitrary blocks
+
+Juan Camilo Osorio Oviedo · 27 December 2026
+
+[Paper (PDF)](threeblocks.pdf) · [LaTeX source](threeblocks.tex) · [Research record](RESEARCH.md) · [Test data](certificate.json)
+
+**Partial result for [Erdős problem 644](https://erdosproblemaday.com/problem/644).** Partition a finite ground set into three blocks of any sizes, possibly empty. A profile prescribes the number of points of a set in each block. Take every $k$-set with one of any collection of allowed profiles. Assume that each subfamily of at most seven edges can be met by at most two points.
+
+Theorem 1 gives a transversal for the whole family of size at most
+
+$$
+\left\lfloor \frac{3k}{4}\right\rfloor + 2.
+$$
+
+The same bound holds if more than six sevenths of each occurring profile class are retained. For a test on exactly seven distinct edges, take the maximum of this bound and six. The unrestricted question remains open in this work.
+
+In [Moreno Ruiz's two-block result](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/profiles/profiles.tex), the maximum for $k\ge9$ is $\lfloor(3k+5)/4\rfloor$. Those examples lie in the present class, so the upper and lower bounds differ by at most one and agree for $k\equiv1\pmod4$, $k\ge9$.
+
+## Reproduce
+
+Use Python 3.10 or later, with assertions on. Only the standard library is required. Run in this directory.
+
+~~~sh
+python3 -B check.py
+python3 -B check.py --extended
+latexmk -pdf -outdir=build threeblocks.tex
+~~~
+
+The default check tests 21,764 families, including every nonempty collection of profiles for each positive edge size on each sorted triple of block sizes at most three. It checks 38,332 Fano assignments and 16,213 matching assignments separately. The extended option tests 725,085 matching instances through block size 49. The PDF uses TeX Live, newtx and Source Sans Pro.
+
+## Use the construction
+
+~~~python
+from construct import solve
+from check import check_answer
+
+sizes = (85, 85, 85)
+profiles = [(7, 34, 59), (34, 59, 7), (59, 7, 34)]
+answer = solve(sizes, profiles)
+check_answer(sizes, profiles, answer)
+print(answer[0])
+~~~
+
+The input sizes are nonnegative integers in increasing or equal order. Profiles are feasible integer triples with the same positive sum. The program treats the classes as complete.
+
+* A result tagged `cover` gives three counts. Choosing that many arbitrary points from each block meets every edge.
+* Every other result gives three lists of support masks. Each list represents a block and each entry a vertex. A one at bit $j$ means that the vertex belongs to row $j$, numbered from zero. The seven rows are allowed edges with no two-point transversal. Repetitions are harmless for the at-most-seven convention.
+
+[The checker](check.py) transposes the masks back into actual sets and checks their profiles. For each vertex it verifies that the edges missing that vertex have empty common intersection. It also verifies transversal certificates directly from the profiles. These checks do not enter the proof.
+
+OpenAI Codex developed the proof, text and programs. Other AI agents performed internal adversarial checks. No human peer review or formal verification is claimed.

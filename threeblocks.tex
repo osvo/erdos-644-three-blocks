@@ -1,0 +1,430 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Seven edges in three arbitrary blocks},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Seven edges in three blocks}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ltau}{\floor{3k/4}+2}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 644\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}Seven edges in three arbitrary blocks}\\[5pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Partition a finite set into three blocks. Fix any collection of profiles,
+each prescribing how many points of a $k$-set lie in each block.
+Take all $k$-sets of those profiles. If every subfamily of at most
+seven edges can be hit by two points, the whole family can be hit by
+at most $\ltau$ points. The block sizes are unrestricted.
+The proof uses two ways to realize seven rows, one based on the
+Fano plane and one on a matching of six positions. The same bound
+holds when more than six sevenths of every nonempty profile class
+are retained.
+\end{abstract}
+
+\section{Statement and context}
+Let $\tau(\HH)$ be the minimum size of a set meeting every edge of
+a finite hypergraph $\HH$. Write $P_7$ if every subfamily of at most
+seven edges has a transversal of size at most two. The seven-edge
+question of Erd\H os \cite{Problem,FKW} asks whether the largest
+possible $\tau$ for a $k$-uniform family with $P_7$ is
+$(3/4+o(1))k$. We settle the leading term in the following class.
+
+Partition the ground set into $V_1,V_2,V_3$, with $|V_i|=n_i$.
+A profile $x$ of a $k$-set $E$ has entries $x_i=|E\cap V_i|$.
+For a set $\PP$ of such profiles write $\HH(\PP)$ for the family
+of \emph{all} $k$-sets with profile in $\PP$.
+
+\begin{theorem}\label{main}
+For $k\ge1$ and any three blocks, possibly empty, if $\HH(\PP)$
+has $P_7$, then $\tau(\HH(\PP))\le\ltau$.
+\end{theorem}
+
+The order of the bound is sharp even for one block. On
+$\ceil{7k/4}-1$ points take all $k$-sets. In any list of seven,
+some point occurs at least five times, and any two remaining edges
+intersect. The transversal number is $\ceil{3k/4}$. Repetitions in
+a list are harmless since only its distinct edges need to be hit.
+
+For related profile results see Plasma AI \cite{Plasma} and
+Moreno Ruiz \cite{Moreno,Blocks}. In particular \cite[Theorem~1]{Moreno}
+gives $\floor{(3k+5)/4}$ for two blocks, for blocks each of size
+at least $k$, and for three blocks under an additional restriction
+on the largest occupancy of one block. That paper gives equality
+for at most two blocks when $k\ge9$. The upper bound here applies
+to three blocks without an occupancy restriction and is within one
+of that lower bound. For $k\ge9$ the bounds coincide when $k\equiv1\pmod4$.
+The unrestricted problem remains open in this work.
+
+\section{A realization on the Fano plane}
+Label seven rows by the nonzero binary triples, using the integers
+$1,\ldots,7$ in binary. The lines are the triples $\{u,v,u+v\}$
+with addition over $\mathbb F_2$. Any two points lie on a unique
+line, and any two lines meet. The support of a vertex is the set
+of rows in which it is used. If every vertex misses a line,
+two vertices cannot cover all seven rows.
+
+\begin{lemma}\label{fano}
+Let $d_i\in\{0,\ldots,n\}$ for $1\le i\le7$. If
+\[
+ \sum_{i\in L}d_i\le2n\quad\text{for every line }L,\qquad
+ \sum_i d_i\le4n-2,
+\]
+there are seven subsets of an $n$-point block with these sizes such
+that every point of the block misses a line of rows.
+\end{lemma}
+\begin{proof}
+Increase entries one unit at a time to a vector $y\ge d$ of
+total $4n$, maintaining the bounds $y_i\le n$ and $y(L)\le2n$,
+where $y(L)=\sum_{i\in L}y_i$. To see that this is possible,
+suppose no increase is possible at a smaller total. Every point
+off the tight lines, those with $y(L)=2n$, then has value $n$.
+Three concurrent tight lines force a total of at least $6n-2n=4n$.
+Otherwise there are at most four tight lines, since each point
+on any fixed one belongs to at most one other. With zero, one or
+two tight lines the total is at least $7n,6n,5n$, respectively.
+Three nonconcurrent tight lines cover six points of total at least
+$6n-3n$, and the last point has value $n$. Four with no three
+concurrent cover their six pairwise intersections twice, giving
+$4n$ on those points. This proves the assertion.
+
+Give the complement of each line $L$ multiplicity
+$p_L=(2n-y(L))/2$. These numbers sum to $n$. The sum of those
+through point $i$ is $n-y_i$, since the three lines there count
+$i$ three times and each other point once. Thus the prescribed
+degrees are exactly $y_i$ if fractional multiplicities are allowed.
+
+If some $p_L$ is nonintegral, consider the lines of odd $y(L)$.
+At each point their degree is even since the three line sums there
+total $4n+2y_i$. Hence each point on an odd line lies on exactly
+one other odd line. There are precisely four odd lines, covering
+six points twice and missing one point $v$ altogether.
+
+Round all $p_L$ down. We have $n-2$ supports and have reduced
+the number of omissions by one at every point other than $v$.
+If $y_j>d_j$ for some $j\ne v$, add the complements of the two
+odd lines through $j$. The number of omissions exceeds its original
+value only at $j$, by one. Otherwise $y_v-d_v\ge2$, and we use
+two distinct lines through $v$, adding two extra omissions there.
+Thus in all cases, including integral multiplicities, the resulting
+degrees dominate $d$. Delete surplus incidences to get equality.
+\end{proof}
+
+The two units of slack are needed in general. For $n=2$ and
+$d_i=1$ for every $i$, two supports each missing a line cannot
+cover the seven rows.
+
+
+\section{A realization from three pairs}
+Use rows $A_1,A_2,A_3,B_1,B_2,B_3,C$, with the first six paired
+as $A_j,B_j$. Let $Q_j$ be the four of the first six rows outside
+pair $j$. Allow the supports $Q_j$ and all supports of size at most
+three subject to one restriction. A support containing $C$ may
+use at most one member of each pair. Two allowed supports cannot
+cover all seven rows. Two small ones cover at most six, two $Q_j$'s
+miss $C$, and a partner of $Q_j$ would have to take $C$ and both
+members of pair $j$.
+
+For two entries $a,b\in\{0,\ldots,n\}$ put $M=\max(a,b)$,
+$m=\min(a,b)$ and define
+\begin{align}
+ t(n,a,b)&=\max\{0,\tfrac32(a+b)-n,\ 3M+\tfrac32m-2n\},\label{cost}\\
+ T(n,a,b)&=\ceil{t(n,a,b)}+
+ \begin{cases}
+ 1&\text{if }n=3v+2,\ a=b=2v+1\text{ for an integer }v\ge0,\\
+ 0&\text{otherwise.}
+ \end{cases}\label{integer}
+\end{align}
+In the exceptional case $t=n-1$ and $T=n$.
+
+\begin{lemma}\label{match}
+For $0\le c\le n-T(n,a,b)$ integral, the seven row sizes
+$(a,a,a,b,b,b,c)$ can be realized on $n$ vertices with the
+allowed supports.
+\end{lemma}
+\begin{proof}
+Take $Q=\max\{0,3(a+b-n)+c\}$. The inequalities in \eqref{cost}
+give $Q\le n-c$ and $2Q\le3m$. Split $Q$ as evenly as possible
+into $q_1+q_2+q_3$ and give $q_j$ vertices support $Q_j$.
+Each member of pair $j$ has been used $Q-q_j\le\ceil{2Q/3}\le m$
+times. On the remaining $N=n-Q$ vertices put $c$ marks for row
+$C$. For pair $j$ the remaining number of incidences is
+\[
+ d_j=a+b-2Q+2q_j,\qquad
+ \sum_jd_j=3(a+b)-4Q\le3N-c .
+\]
+If each $d_j\le N$, assign pair $j$ to $d_j$ distinct vertices
+so every marked vertex misses a pair. Indeed the three omission
+counts $N-d_j$ sum to at least $c$. Take these omissions in
+successive cyclic runs on the $N$ vertices, starting with the $c$
+marked ones. For $N=0$ the assignment is empty. For each pair
+divide its assigned vertices between its two rows according to
+the outstanding counts.
+
+The condition on the $d_j$ is $a+b-n\le Q-2\ceil{Q/3}$.
+It holds for $Q=0$. For $Q>0$ it reduces to $c\ge2\ceil{c/3}$,
+which fails only at $c=1$. In that case write $u=a+b-n\ge0$,
+so $Q=3u+1$. If $m\ge2u+2$, increase $Q$ to $3u+2$ and
+make the even split with this value. Then $2Q\le3m$ and
+$n=a+b-u\ge3u+4$ gives $Q\le n-c$. The total demand still
+fits and now $Q-2\ceil{Q/3}=u$.
+
+It remains that $m=2u+1$, since $2(3u+1)\le3m$. Assume
+$a=M=n-u-1$. We have $n\ge3u+2$ and equality is excluded
+by \eqref{integer} and $c=1$. Use $(q_1,q_2,q_3)=(u+1,u,u)$.
+Of the $N=n-3u-1\ge2$ remaining vertices give one support
+$\{C,A_1,A_2\}$ and another $\{B_1,A_1,A_3\}$. Give the rest
+$\{A_1,A_2,A_3\}$. These supply $N,N-1,N-1$ further incidences
+in the three $A$ rows and $1,0,0$ in the $B$ rows, as required.
+\end{proof}
+
+\section{Selecting the profiles}
+Assume $\tau=\tau(\HH(\PP))>3k/4+2$ and $P_7$. We will derive
+a contradiction. Sort the blocks so $n_1\le n_2\le n_3$.
+A profile $x$ is \emph{high} in column $i$ if $3x_i>2n_i$.
+
+\paragraph{Every profile is high somewhere.}
+We give the balanced-profile argument of Moreno Ruiz
+\cite[Section~2]{Moreno}. Otherwise put three copies of a profile
+$x$ high nowhere on a Fano line $L$. In block $i$ take a pool of
+$u_i=\ceil{3x_i/2}\le n_i$ vertices. Use three successive cyclic
+runs of length $x_i$ on the pool, one per row on $L$. Skip empty
+pools. Each pooled vertex is used at most twice. Assign it to
+one row of $L$ that omits it.
+
+For each such row, the other two lines through it pair up the four
+positions outside $L$. These are three different perfect matchings.
+Within each assignment class across all blocks, pair the vertices.
+For the two vertices in each pair prescribe omissions on the two
+different edges of its matching, one edge per vertex. For at most
+two leftover vertices choose any corresponding matching edges,
+and for three leftovers use a triangle, one edge from each matching.
+If there are $\ell$ leftovers, each outside row must omit at most
+\[
+ \frac{\sum_i u_i-\ell}{2}+\min(\ell,2)
+ \ \le\ \frac12\sum_i u_i+1\ \le\ \frac{3k}4+\frac74<\tau
+\]
+vertices. Choose an edge avoiding the specified vertices for each
+outside row. Every vertex now misses a Fano line, contrary to $P_7$.
+
+Taking $\ceil{n_i/3}$ vertices from every block hits all profiles.
+Hence $\sum_i n_i>9k/4$, since $\sum_i\ceil{n_i/3}\le
+\sum_i n_i/3+2$. In particular $n_2+n_3>3k/2$ and
+$n_3>3k/4$. No profile is high in both columns 2 and 3.
+
+
+\paragraph{Choosing two or three indices.}
+We may assume $k\ge2$ since three different singletons violate $P_7$.
+We select a set $I$ of columns with one profile $P_i$ for each
+$i\in I$. Its entry $h_i=P_i(i)$ is high and strictly greater
+than $P_j(i)$ for all other $j\in I$. Define
+\[
+ w_i=n_i-h_i,\qquad e_i=3h_i-2n_i,\qquad
+ n_i=3w_i+e_i,\qquad h_i=2w_i+e_i .
+\]
+Here $e_i\ge1$. The choice will ensure that taking $w_i+1$
+points from every selected block gives a transversal. Thus, with
+$W=\sum_{i\in I}w_i$,
+\begin{equation}\label{W}
+ W+|I|\ge\tau,\qquad
+ W\ge\begin{cases}
+ 3k/4+1/4 & (|I|=2),\\
+ \floor{3k/4} & (|I|=3).
+ \end{cases}
+\end{equation}
+
+If $n_1\ge3k/4$, every high entry exceeds $k/2$ and is unique in
+its profile. Take every column having some high entry, choosing a
+profile with smallest high entry there. This gives the required
+properties. A single column cannot suffice since $w_i<h_i/2\le k/2$.
+
+Now suppose $n_1<3k/4$. There must be a profile high only in column
+2 and one high only in column 3. For example, if the first kind is
+absent, it suffices to take $\ceil{n_1/3}$ vertices in the first
+block and $\ceil{n_3/3}$ in the third if the latter is ever high.
+Any block ever high has size less than $3k/2$, giving a total less
+than $3k/4+2$. The other case follows by interchanging 2 and 3.
+
+For $i=2,3$ take $P_i$ minimizing its high entry among profiles high
+only in $i$. Consider the profiles $x$ with $x_2<h_2$ and $x_3<h_3$.
+Each is high in column 1, since otherwise it would be high only in
+2 or only in 3, violating minimality. If there are any, choose $P_1$
+minimizing $x_1$ among them. Otherwise use just columns 2 and 3.
+This proves the stated properties even when $P_1$ has a second
+high entry.
+
+In this small-first-block case, $w_2+w_3\ge k/2$. For two indices
+use \eqref{W}. For three, write $k=4a+j$, $0\le j\le3$.
+Since $w_1<n_1/3<k/4$ and $n_1\le3a$ when $j=1$, the respective
+lower bounds on $w_2+w_3$ from \eqref{W} are $2a+1,2a+1,2a+1,2a+2$.
+It follows that
+\begin{equation}\label{small}
+ P_2(3)\le k-h_2<2w_3,\qquad P_3(2)\le k-h_3<2w_2 .
+\end{equation}
+
+\section{Seven rows}
+\paragraph{The Fano case.}
+For three selected indices let $s_i=P_j(i)+P_l(i)$ for the other two
+indices $j,l$. Suppose $s_i\le2w_i$ for all $i$. Put three copies of
+$P_3$ at Fano positions $1,2,4$ and two copies each of $P_1,P_2$ in
+the remaining positions. No line is monochromatic. In column $i$
+each line has total at most $2h_i+s_i\le2n_i$, since $h_i$ is largest.
+The column total is at most
+\[
+ \max(3h_i+2s_i,2h_i+3s_i)<10n_i/3.
+\]
+For $n_i\ge2$ the total is at most $4n_i-2$ by integrality.
+If $n_i=1$ then $w_i=s_i=0$ and this column occurs in only two
+rows since $n_3>3k/4$ and $k\ge2$. Selected columns cannot be empty.
+Apply Lemma~\ref{fano} separately in all three blocks with the same
+lines. The resulting seven edges contradict $P_7$.
+
+\paragraph{The remaining cases.}
+If two indices were selected, let $r$ be the third index.
+With three indices, take the \emph{least} index $r$ with
+$s_r>2w_r$. Write $i,j$ for the other two, and $A=P_i,B=P_j$.
+For every block $l$ use $t_l,T_l$ from \eqref{cost}--\eqref{integer}
+with $n=n_l,a=A(l),b=B(l)$. The idea is to ask an extra edge
+to avoid $T_l$ vertices in each block, making Lemma~\ref{match}
+applicable to its profile together with $A$ and $B$.
+
+In columns $i,j$ the largest entries are $h_i,h_j$, respectively.
+Thus $t_i=e_i+3B(i)/2$ and $t_j=e_j+3A(j)/2$.
+Put $S=A(r)+B(r)$ and $M_r=\max(A(r),B(r))$. Adding the three
+costs and using the profile sums gives
+\begin{align}
+ \sum_l t_l&=3k-3(w_i+w_j)-(e_i+e_j)/2-D,\label{sum}\\
+ D&=\min\{3S/2,n_r,2n_r-3M_r/2\}.\notag
+\end{align}
+For example, $t_r=3S/2-D$, and
+$e_i-3h_i/2=-3w_i-e_i/2$.
+In columns $i,j$ the exceptional case of \eqref{integer} is
+impossible since both have a high entry. Rounding adds at most
+$1/2$ per column, except that it adds one in an exceptional column.
+
+With two selected indices $D\ge0$, so \eqref{W} and \eqref{sum}
+give $\sum_l t_l\le3k/4-7/4$. With three, $S\ge2w_r+1$ and
+$M_r\le h_r-1$. Hence $D\ge3w_r+1$, using
+$2n_r-3(h_r-1)/2=3w_r+e_r/2+3/2$. If column $r$ is exceptional,
+$n_r=3v+2$, $S=4v+2$, $w_r\le v$ give $D\ge3w_r+2$.
+Consequently
+\[
+ \sum_l t_l\le3k-3W-2\le3k/4+1/4
+\]
+in the three-index case, saving a further unit if exceptional.
+In both cases $\sum_l T_l\le3k/4+7/4<\tau$.
+
+\paragraph{Each block can supply its quota.}
+If $n_l\ge3k/4$, then $T_l\le n_l$. Indeed, when $4\nmid k$
+use $t_l\le3k/4+1/4\le\ceil{3k/4}$. When $4\mid k$ use
+$W\ge3k/4$ in the sharper bounds above. An exceptional column
+always has $T_l=n_l$.
+
+For smaller blocks we use $M+\ceil{m/2}\le n$ as a sufficient test
+for $T\le n$. It implies $m\le2n/3$ and $a+b\le4n/3$, giving
+$t\le n$ by \eqref{cost}. The test holds if both entries are at most
+$2n/3$, or if the larger is at most $h_l$ and the smaller at most
+$2w_l$ in a selected column $l$.
+
+Here $n_1<3k/4$ and only columns 1 and 2 can be small. If three
+indices were selected, each $l<r$ has $s_l\le2w_l$ by the choice
+of $r$, so the test holds. If $r=1$, including the two-index case,
+the profiles are $P_2,P_3$. In column 1 neither entry is high, and
+in column 2 use \eqref{small}. Finally if $r=2$, the entries in
+column 2 satisfy $P_1(2)<h_2$ and $P_3(2)<2w_2$. These cases
+exhaust the small blocks.
+
+Choose an edge avoiding $T_l$ specified vertices in every block.
+Its profile has entries $c_l\le n_l-T_l$. Lemma~\ref{match}
+realizes three copies of $A$, three copies of $B$ and this last
+profile. The seven assembled sets are edges by completeness.
+The support condition contradicts $P_7$ and proves Theorem~\ref{main}.
+
+
+\section{Incomplete profile classes}
+\begin{corollary}
+Let $\FF$ consist of $k$-sets in three blocks. Suppose that for each
+profile occurring in $\FF$, more than $6/7$ of all sets with that
+profile belong to $\FF$. If $\FF$ has $P_7$ then
+$\tau(\FF)\le\ltau$.
+\end{corollary}
+\begin{proof}
+Complete the occurring profiles to get $\HH(\PP)$. Given up to seven
+edges of the completion, apply a single uniformly random permutation
+preserving the three blocks. Each edge individually is uniform in its
+profile class. The union bound gives positive probability that all
+images are in $\FF$. Pulling a transversal back by that permutation
+shows that the completion has $P_7$. Apply Theorem~\ref{main} and
+use $\tau(\FF)\le\tau(\HH(\PP))$.
+\end{proof}
+
+\paragraph{Checks and scope.}
+The accompanying program \texttt{construct.py} implements the proof
+for complete profile classes. Given a nonempty list of feasible profiles
+and block sizes in nondecreasing order, it
+returns a small transversal by counts or actual vertex supports for
+seven edges contradicting $P_7$. A separate checker verifies that the
+returned counts hit all profiles, or that every pair of supports misses
+a row. The proof is independent of the experiments.
+For the convention testing exactly seven distinct edges, a family
+with at least seven edges also satisfies our convention by extension.
+Smaller families have transversal number at most six. Hence for that
+convention one can take the maximum of our bound and six.
+
+\paragraph{Contributions.}
+OpenAI Codex developed the argument, programs and text. Additional
+AI agents performed internal adversarial checks. Independent human
+review is invited.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2.5pt}\raggedright
+\bibitem{Problem} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/problem/644}{Problem 644, transversals
+of families of $k$-sets}. Statement and submissions.
+\bibitem{FKW} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$}.
+\emph{Discrete Mathematics} \textbf{207} (1999), 277--284.
+\bibitem{Plasma} Plasma AI,
+\href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_644/block_profile_families.md}{Block profile families}.
+Research notes on problem 644.
+\bibitem{Blocks} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/blocks/blocks.tex}{Transversals from one permitted block profile}.
+Research note, 26 December 2026.
+\bibitem{Moreno} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/profiles/profiles.tex}{Integer bounds for local transversals in block families}.
+Research note, 26 December 2026. See Theorem~1, the balanced-profile
+construction in Section~2 and the examples in Section~5.
+\end{thebibliography}
+\end{document}
