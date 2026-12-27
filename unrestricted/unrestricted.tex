@@ -1,0 +1,971 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={A 26/31 bound for seven-edge transversals},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Seven-edge transversals}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\step}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\eps}{\varepsilon}
+\clubpenalty=10000 \widowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 644\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}A $26/31$ bound for seven-edge transversals}\\[9pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 27 December 2026\quad$\cdot$\quad \hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+If any seven or fewer edges of a $k$-uniform hypergraph can be hit by two points,
+we show that $\lceil26k/31\rceil+1$ points suffice for the entire hypergraph.
+We use a gap in the possible sizes of pair intersections twice.
+In the first application we restrict a fourth edge on a prescribed part of a
+triple. In the second we obtain a lower bound for the union of \emph{each}
+of three test triples. Nested choices on one intersection and a flexible
+two-block assignment make these lower bounds incompatible.
+The proof uses elementary inequalities and Hall's theorem.
+\end{abstract}
+
+\section{The bound and its setting}
+
+A transversal of $\HH$ meets every edge. Its minimum size is $\tau(\HH)$.
+Write $P_7$ for the condition $\tau(\mathcal A)\le2$ whenever
+$\mathcal A\subseteq\HH$ and $|\mathcal A|\le7$.
+Let $f(k,7)$ be the maximum of $\tau(\HH)$ over families of $k$-sets with $P_7$.
+
+\begin{theorem}\label{main}
+For all integers $k\ge1$,
+\[
+ f(k,7)\ \le\ \ceil{26k/31}+1.
+\]
+For the convention that tests exactly seven distinct edges, take the maximum of
+this bound and six.
+\end{theorem}
+
+The second statement follows by extending smaller tests to seven edges, or by
+taking a point per edge if there are fewer than seven. The improvement over
+the coefficient of Moreno Ruiz~\cite{M} is
+$157/187-26/31=5/5797$. The integer bound therefore saves at least one
+point for every $k\ge1160$. The conjecture $f(k,7)=(3/4+o(1))k$ in
+Erd\H{o}s problem 644~\cite{B} remains open.
+
+\step{Dependence on previous work.}
+Our starting point is the argument of Moreno Ruiz~\cite{M}, including its
+profile order, the second reply, and the three-colour balancing lemma.
+We use the two directions of testing developed by Crick~\cite{C}.
+Earlier ingredients include the local obstruction method~\cite{F},
+the maximum-intersection argument~\cite{S} and block assignments~\cite{X}.
+We give the details at the new parameters. In particular, the choice in
+\cref{direction} when $X>1$, the allowances in \cref{cross}, and the use of
+the full gap in \cref{compact} change the arithmetic of the final comparison.
+The supplementary programs are independent checks of parts of the proof.
+
+\step{Units and queries.}
+Assume a counterexample to \cref{main}. Put $N=k/31$ and
+$M=\lceil26N\rceil+1$. Write $\#A$ for cardinality and henceforth
+$|A|=\#A/N$, so edges have size 31. Juxtaposition of sets means intersection.
+Any set of fewer than $26N+2$ points has at most $M$ points and therefore
+has a disjoint edge, called a reply to the query. In particular we can
+use a nominal size of 26 with fewer than two extra points for rounding.
+
+If $s$ edges (the anchors) have empty common intersection, suppose
+there are $7-s$ blocks, each of at most $M$ points, such that every
+transversal pair of the anchors lies entirely in at least one block.
+Adjoin a reply to each block. This contradicts $P_7$. We may repeat
+edges and use fewer blocks. No finiteness assumption on $\HH$ is needed.
+All profile minima below range over a finite set of possible sizes.
+
+\step{Splits.}
+In an assignment a mask such as $13$ places a point in blocks 1 and 3.
+A slash separates options for dividing a region. Every option at one
+endpoint of a required pair must meet every option at the other.
+When several amounts have a choice of blocks, they fit if the initial
+loads fit and for every subset of blocks the amounts confined to it
+fit its joint free space. This follows from the bipartite flow criterion,
+or by clearing denominators and using Hall's theorem. One can take
+rational divisions throughout.
+
+A split among at most three options is rounded in point counts by
+taking floors and increasing the parts with largest fractional remainders
+until the total is restored. Each subset of parts has error less than
+one point, by complementation, and a binary split has error at most half
+a point. Except for the integer argument in \cref{balance}, our
+assignments use at most two splits, or three of which at least two are
+binary. Thus the load error is less than two points. Material with all
+options free can be pooled. For cuts in a query we take ceilings unless
+we specify the count explicitly.
+
+\section{Selecting the three initial edges}\label{selection}
+
+A triple is \emph{good} if its common intersection is empty.
+Write $P_i$ for the intersection of the two edges other than edge $i$
+and $U_i$ for the private region of edge $i$. The $P_i$ are the
+\emph{doubles}. Their sizes $p_i$ have sum $\sigma$, and
+$|U_i|=31-\sigma+p_i$. A transversal pair joins different doubles
+or belongs to $P_i\times U_i$ for some $i$.
+
+\begin{lemma}\label[lemma]{star}
+For a good triple $\sigma<41$. If all $p_i\le21$, then
+\[
+ \sigma-26<\sum_i\pos{2p_i-21},\qquad \pos{a}=\max(a,0).
+\]
+\end{lemma}
+\begin{proof}
+Divide the doubles according to masks $12/34,13/24,14/23$ respectively,
+giving $U_i$ the options of $P_{i+1}$ cyclically. Halve each of the
+three pooled amounts. Different mask pairs always meet, and the four
+loads are $(93-\sigma)/2$, proving the first assertion.
+If the second fails, choose $z_i$ between $\pos{2p_i-21}$ and $p_i$
+with sum $\sigma-26$. Use three blocks $P_i\cup U_i$ and a fourth
+block. Of $P_i$ put $z_i$ in both other numbered blocks and its
+remaining part in the fourth. All double-to-double pairs are covered.
+The fourth load is 26 and load $i$ is $5+2p_i-z_i\le26$.
+\end{proof}
+
+Call a double large if its size exceeds $10.5$. For sizes at most 21,
+three large doubles require $\sigma>37$. With two large sizes $a,b$
+the third is $<a+b-16$. With just one large size $a$ the others sum to
+less than $a+5$.
+
+\subsection{Four-edge assignments}\label{four}
+Put $(p,q,r)=(p_1,p_2,p_3)$, in any order. Suppose a fourth edge misses
+$P_2,P_3$ and has traces $H,A_1,A_2,A_3$ on $P_1,U_1,U_2,U_3$ of
+sizes $h,a,b,d$. Write $U_1^-=U_1\setminus A_1$ and $c_0=31-q-r-a$.
+The products to cover are
+\begin{equation}\label{prod}
+ H\times(P_2\cup P_3\cup U_1),\quad (P_1\setminus H)\times A_1,\quad
+ P_2\times A_2,\quad P_3\times A_3 .
+\end{equation}
+Here are the options we use. Rows I--III are as in~\cite{M}.
+\begin{center}
+\begin{tabular}{@{}c c c c c c c c c@{}}
+\toprule
+ & $H$ & $P_1\setminus H$ & $A_1$ & $U_1^-$ & $P_2$ & $A_2$ & $P_3$ & $A_3$\\
+\midrule
+I &123&3&3&1/2/3&1&1&2&2\\
+II &12&2&2&1/2&13&1/3&1&1\\
+III &12&2&2&1/2&13/23&3&1&1\\
+IV &123&1&1&1/2/3&2/3&23&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each product in \eqref{prod} is covered for every possible split.
+In each row the following three initial loads must be at most 26.
+Besides them, the last column gives all the required sum tests.
+\begin{center}
+\begin{tabular}{@{}c c l@{}}
+\toprule
+ & Initial loads & Further tests\\
+\midrule
+I & $q+h+b,\ r+h+d,\ p+a$ & $31+p+2h+b+d\le78$\\[2pt]
+II & $q+r+h+d,\ p+a,\ q$ &
+$\begin{aligned}
+ p+h+d&\le21\\
+ 2q+r+h+d+b&\le52\\
+ q+p+h+d+b&\le47
+\end{aligned}$\\[2pt]
+III & $r+h+d,\ p+a,\ q+b$ & $p+h+d\le21$\\[2pt]
+IV & $p+a,\ h+b+r+d,\ h+b$ &
+$\begin{aligned}
+ 2h+2b+r+d+q&\le52\\
+ p+2h+2b+d&\le47
+\end{aligned}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, in IV the last two blocks must jointly take $q$, then
+$c_0$ goes anywhere. In III a copy of $P_2$ is already in block 3.
+
+When $h=0$ there are just three disjoint products. Suppose one has
+side sizes $p,a$ with $p<26<p+a$, and the other two have combined
+side sizes $L_1,L_2$ respectively. Sufficient conditions are
+\begin{equation}\label{over}
+ p+a+\max(L_1,L_2)\le52,\qquad 2(p+a)+L_1+L_2+p\le104 .
+\end{equation}
+Indeed, take the $p$ side with $26-p$ of its partner in block 1.
+Put the rest of the partner in both other blocks together with one
+product apiece. Divide a copy of the $p$ side between these two blocks.
+
+
+\subsection{The middle and the maximum}
+
+\begin{lemma}\label[lemma]{middle}
+If the largest double of a good triple is at most 14, the middle one
+is larger than $10.5$.
+\end{lemma}
+\begin{proof}
+Suppose $14\ge p\ge q\ge r$ and $q\le10.5$.
+Then $\sigma\le\max(26,2p+5)$ by \cref{star}. If $p\le5$,
+query all doubles. For the three disjoint products the traces in the
+private regions sum to at most 31. Any two loads sum to at most $2p+31$.
+If one product overflows, the second left side of \eqref{over} is at
+most $3p+62$, using $|U_i|=31-\sigma+p_i$. This suffices.
+
+For $p>5$, query $P_2,P_3$ and continue to $\lceil26N\rceil$ points
+using first $P_1$, then $U_2$. There is room since $\sigma+|U_2|=31+q$.
+In the notation of \cref{four},
+\[
+ h\le\pos{\sigma-26},\qquad h+q+b\le26,\qquad h+r+d\le26.
+\]
+For $\sigma\ge26$ the last two left sides are bounded by $5+2q$
+and $5+2r$ respectively. Otherwise $h=0$, $b\le5+q$ and $r+d\le31-p$.
+If $p+a\le26$, the three products fit for $h=0$. For $h>0$,
+row I works since its total is at most $93-\sigma+2h\le41+\sigma\le74$.
+
+Now put $l=p+a-26>0$. From $h+b+d\le31-a$ and $a\le31-q-r$ we obtain
+\[
+ \sigma+h+b+d+2l\le3p+10\le52,\qquad
+ 31+2p+h+b+d+l\le3p+36\le78 .
+\]
+Start with $H\cup P_2\cup A_2$, $H\cup P_3\cup A_3$, and $P_1$.
+Put $l$ of $A_1$ in both of the first two blocks, the rest in the third.
+If these loads fit, divide $P_1\setminus H$ between the first two and
+place $U_1^-$ freely. The displayed tests give precisely the space needed.
+This covers \eqref{prod}.
+
+If one load fails, relabel the last two indices so that
+$h+q+b+l>26$. Then $d<p+q-21$.
+Instead start with $H\cup P_2\cup A_2$, $P_1\cup P_3\cup A_3$, and
+$P_1$. Divide $A_1$ between the last two and place $U_1^-$ freely.
+Indeed,
+\[
+ p+r+d<p+\sigma-21\le\max(p+5,3p-16)\le26,\qquad
+ 2p+r+d+a\le31+2p-q+d<3p+10\le52 .
+\]
+The total is $31+2p+h+b+d<78$, and again \eqref{prod} is covered.
+\end{proof}
+
+\begin{lemma}\label[lemma]{choose}
+There is a good triple whose largest double is at most 14.
+Among such triples take one with decreasing sizes $x\ge y\ge z$
+minimizing $(y,x,z)$ lexicographically. Then
+\[
+ 2x+y\le36,\qquad 10.5<y\le x<12.75,\qquad z<x+y-16.
+\]
+Any pair of edges has intersection of size at most 10 or at least $y$.
+\end{lemma}
+\begin{proof}
+First obtain a good triple by querying $\lceil26N\rceil$ points
+of one edge and then querying its intersection with the reply.
+Temporarily minimize $(x,y,z)$ in decreasing order over \emph{all}
+good triples. If $2x+y>36$, select $k-xN+1$ points per edge of
+the pair meeting in $y$, including that intersection. The union has
+$(62-2x-y)N+2<26N+2$ points. Both new intersections are smaller than $x$,
+which improves the profile even for $x=y$. Therefore $2x+y\le36$.
+The same argument for any pair meeting in $s<x$ gives
+\begin{equation}\label{little}
+ 2x+s\le36 .
+\end{equation}
+If the intersection is too big to include in that choice, query
+just the intersection, which has size less than $x\le18$.
+
+Suppose $x>14$. Then $y<8$ and $x-y>6$. Use
+\cref{four} with $(p,q,r)=(x,y,z)$. If $x\ge16+y$, put $m=36-2x$.
+We have $y,z\le\min(m,x-16)$ and $\sigma<26$.
+Query all doubles and complete to $\lceil26N\rceil$ in $U_1$.
+Now $a\le x+5$, while $b,d\le31-x<x$ are pair intersections and
+so are at most $m$. The smaller products fit. For $x+a>26$ the two
+tests in \eqref{over} follow from
+\[
+ 2x+5+2m\le45,\qquad
+ 5x+10+2m+2\min(m,x-16)\le102.
+\]
+The piecewise linear expression peaks at $x=52/3$.
+
+In the remaining case $x<16+y$, query $P_2,P_3,U_3$,
+complete to $\lceil26N\rceil$ within $U_1$, and add a point of $P_1$.
+The first three regions have size $31-x+z<26$, and including all of $U_1$
+would give $62-x-y\ge31$. Thus $d=0$, $h<x$ and
+$x\le a\le36-x-y$, where the lower bound follows from the good triple
+with doubles $(y,a,h)$. Start blocks $H\cup P_2\cup A_2$, $P_1$, $P_1$.
+Divide $A_1$ between the last two and put $P_3\cup U_1^-$ anywhere.
+Indeed $h+y+b\le31-x+y<26$ and $2x+a\le36+x-y<52$.
+The total $31+2x+h+b$ fits by $h+b\le31-x$ if $x<16$.
+Otherwise $h+b\le31-x<x$ is a pair intersection, so use \eqref{little}.
+This proves the existence assertion.
+
+Now take the stated minimum with $x\le14$. We have $y>10.5$ by
+\cref{middle}. For a pair meeting in $10<s\le y$, query that intersection
+and $\lceil(26-s)N/2\rceil$ points on each exclusive side.
+The other two doubles of the resulting good triple are at most
+$(36-s)/2<13$ each, and the sum of all three is at most 36.
+If both new sizes exceed $s$, both are large by \cref{middle}.
+Three large sizes are impossible. For two large sizes their sum must
+exceed $16+s>36-s$, again impossible. Thus the middle is at most $s$,
+forcing $s=y$. With $s=y$, if $2x+y>36$, both new sizes are less
+than $x$. This lowers the middle when $x=y$ and otherwise lowers the
+maximum at the same middle. Consequently $2x+y\le36$. Finally
+$x+y+z\le36$ and \cref{star} give $z<x+y-16$.
+\end{proof}
+
+\section{Two directions and one more reply}
+
+Fix the minimizing triple, calling its edges $B,C,E$.
+Set $\X=BE,\ \Y=BC,\ \Z=CE$, of sizes $x,y,z$ respectively.
+Let $\D,\U,\V$ be the private regions of $B,C,E$, of sizes
+$s=31-x-y,\ u=31-y-z,\ v=31-x-z$. Put $g=5+z-x$.
+
+\step{First reply.}
+Query $\Y,\D$ and all of $\Z$ except a prescribed
+$\lfloor \max(g,0)N\rfloor$ points. If $g<0$, include $-g$ in $\U$.
+Add one point of $\X$. This works because $y+s+z=26+g$ and
+$u+g=36-x-y>0$. For the reply $G$ put
+\[
+ h=|BG|=|\X G|,\qquad c=|CG|,\qquad a=|\V G|.
+\]
+Then
+\begin{equation}\label{first}
+ h<x,\qquad x\le c\le36-x-y,\qquad h<y+c-16\le20-x.
+\end{equation}
+The query gives the upper bound on $c$. If $c<x$, the good triple
+$B,C,G$ has doubles $y,c,h$ with sum at most 36. By \cref{star}
+at most one of $c,h$ is large. This improves the minimizing pair
+$(y,x)$, a contradiction. Finally $c\le36-x-y$ and $x,y>10.5$
+give $c<15$, so the two-large conclusion of \cref{star} applies.
+
+In fact $g>0$. Otherwise $G$ misses $\Z$, and \cref{four} applies
+with $(p,q,r)=(x,y,z)$ and trace sizes $(h,c,a,0)$.
+Here $h+a\le31-x$, $y+z<20$ and $x+c\le36-y<26$.
+If $y+z+h\le26$, use II. The sum tests follow from
+$x+h<20$, $2y+z+h+a\le31+y+z<51$ and
+$x+y+h+a\le31+y<47$.
+Otherwise $z>6+x-y$, giving $y+a\le y+31-x-z<25$.
+Now III works since $z+h\le x+h<20$.
+In particular $y>11$.
+
+\step{Reversal and notation.}
+Interchange $C,E$ and hence $x,y$ to obtain $I$, with parameters
+$h',c',a'$ and $g'=5+z-y$. Reserve the first $\lfloor gN\rfloor$ and
+$\lfloor g'N\rfloor$ points of the \emph{same} ordering of $\Z$ for
+$G$ and $I$ respectively. These reservations are nested.
+In reverse, \eqref{first} holds with $x,y$ exchanged. Indeed if
+$c'<y$, both it and $h'$ are smaller than $y$ in the triple with
+fixed double $x$, reducing the middle.
+Write
+\[
+ X=x-11,\quad Y=y-11,\quad w=x+y-z-16,\quad
+ J=3-2X-Y,\quad J'=3-X-2Y .
+\]
+We will use
+\begin{equation}\label{box}
+ 0<w<Y\le X,\quad 2X+Y\le3,\quad Y\le1,\quad
+ z=6+X+Y-w,\quad g=Y-w,\quad g'=X-w.
+\end{equation}
+Define $\gamma,D,R$ by
+\[
+ c=x+\gamma,\qquad h=9-X-D,\qquad a=11+D-R .
+\]
+Use primes in reverse, writing $S$ for $R'$. Then
+\begin{equation}\label{base}
+ 0\le\gamma\le J,\quad D+\gamma>J,\quad D>0,\quad R\ge\gamma .
+\end{equation}
+The last inequality holds because $31-h-c-a=R-\gamma$ is the part
+outside $B\cup C\cup E$. All four facts apply with primes as well.
+
+
+\subsection{The second reply in the original direction}
+
+Let $\ell=\pos{h-s}=\pos{Y-D}$. Query $\Y$ and
+$\max(sN+1,hN)$ points of $\X$, including $\X G$.
+In $\Z$ leave only the $\lfloor(g+\ell)N\rfloor$ points
+immediately \emph{after} the reservation for $G$.
+Indeed $s<x$, $h<x$, $2g+\ell\le3Y<z$, and
+$y+\max(s,h)+z-g-\ell=26$. The two reservations together form a prefix.
+For the reply $F$ write
+\[
+ p=|CF|,\quad q=|BF|,\quad i=|\X F|,\quad j=|\Z F|,\quad o=|\V F|.
+\]
+Then $q<x$, $j\le g+\ell$, $p\le u+j\le36-x-y+\ell\le14$.
+The good triple $B,C,F$ has sum of doubles $<36+\ell\le37$,
+so the same minimality argument as for $G$ gives $p\ge x$.
+Thus $q<y+p-16$. In particular
+\begin{equation}\label{Fdata}
+ x\le p\le14-X-Y+\ell,\quad q<9-X+\ell,\quad
+ o\le14-2X-Y+w,\quad p+q+o\le31.
+\end{equation}
+
+\begin{lemma}\label[lemma]{Fbounds}
+Put $L=q+\min(a,o)+o$. Then
+\begin{equation}\label{LF}
+ L>31-4Y+3w-2\ell .
+\end{equation}
+At least one of the following alternatives holds.
+\begin{align}
+ \mathrm{A}\qquad &x+q+Y-w+\ell>21, \label{caseA}\\
+ \mathrm{B}\qquad &L>32-4Y+4w-3\ell . \label{caseB}
+\end{align}
+\end{lemma}
+\begin{proof}
+We verify three covers from~\cite{M} with these parameters.
+For $B,C,E,G,F$, start two blocks
+\[
+ \X\cup\U\cup\Z G\cup\Z F,\qquad \Y\cup\V GF\cup\Z G .
+\]
+Both replies miss $\Y$, their traces on each of $\X,\Z$ are disjoint
+and $G$ misses $\D$. Thus the required products are contained in
+$\X\times(\U\cup\Z G\cup\Z F)$, $\Y\times\V GF$, and $\Z G\times\D F$.
+The initial loads fit since
+$x+u+g+j=25-Y+j\le26$ and $y+v+g=25+Y-2X\le25$.
+As $\D F$ of size $q-i$ can be divided between the two,
+the total load must exceed 52. Using $|\V GF|\le\min(a,o)$ gives
+\begin{equation}\label{Fone}
+ q+\min(a,o)>16-2Y+2w-\ell+i .
+\end{equation}
+
+For $B,C,E,F$ the products are
+$\X F\times C,\ \Z F\times B,\ \X\times\U F,\ \Z\times\D F,\ \Y\times\V F$.
+Take
+\[
+ \Y\cup\X F\cup\Z F\cup\V F,\qquad
+ \Z\cup\X F\cup\D,\qquad \X\cup\U\cup\Z F .
+\]
+The last two fit since $z+i+s\le15+q<26$ and $x+u+j\le25$.
+Thus $y+i+j+o>26$, or $i+o>15-2Y+w-\ell$.
+Adding \eqref{Fone} proves \eqref{LF}.
+
+For the same four edges start instead with
+\[
+ \Y\cup\V F\cup\Z F,\qquad
+ \Z\cup\D F\cup\X F,\qquad \X\cup\U\cup\Z F .
+\]
+Divide another copy of $\Y$ between blocks 2 and 3, then place
+$\D\setminus F$ freely. Both 2 and 3 contain $\X F$ and together
+contain $C$. Every block contains $\Z F$.
+The initial loads fit by $y+o+j\le25-2X+Y+\ell\le25$,
+$z+q<15+Y+\ell$ and $x+u+j\le25$.
+After placing the copy of $\Y$ the last two loads sum to $31+x+q+j$.
+The final sum is $62+i+2j+o$. Hence $x+q+j>21$ or $i+2j+o>16$.
+The former yields \eqref{caseA}. The latter with \eqref{Fone} gives
+\eqref{caseB}.
+\end{proof}
+
+\step{Useful ranges.}
+The alternatives imply, respectively,
+\begin{equation}\label{ranges}
+\begin{array}{ll}
+ \mathrm{A} &3Y>1+w,\\
+ \mathrm{B},\ \ell>0 &7Y>X+1+4w,\\
+ \mathrm{B},\ \ell=0 &3X<2+3Y-3w.
+\end{array}
+\end{equation}
+For A use $q<9-X+\ell$. For B use $q+o\le20-X$.
+When $\ell>0$ use $\min(a,o)\le a=11+Y-\ell-R$.
+When $\ell=0$ use $\min(a,o)\le o\le14-2X-Y+w$.
+Combining each line with $2X+Y\le3$ gives
+\begin{equation}\label{bounds}
+ X<4/3,\qquad X>1\ \Longrightarrow\ Y>2/7 .
+\end{equation}
+If $\ell=0$, A is impossible by $q<9-X$ and $Y\le1$,
+so $X<11/9$ by the last line.
+
+
+\subsection{Controlling the two directions}\label{direction}
+
+\begin{lemma}\label[lemma]{ori}
+We have $D<1+2Y-w$. In both directions, with $i_0=|BE|$,
+$l=|BC|$ and $h,c$ the local first-reply sizes,
+\begin{equation}\label{dir}
+ c-h\le l-5 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use local names $B,C,E,G$ even when the reply is $I$.
+Write $l=11+L_0$. First suppose $L_0\le1$.
+We show $l+z+h>25$. If it fails, query $BC,CE,BG$ and fill to
+$\lceil26N\rceil$ points within $B$. The reply $A$ has
+$a_1=|CA|\le31-l-z$ and $b_1=|BA|\le5+z$.
+Both are below 14 and $l+a_1+b_1\le36$.
+Exactly one of $a_1,b_1$ is large by \cref{middle,star}.
+
+If $a_1$ is large, $b_1<l+a_1-16\le15-z$.
+For $B,C,E,A$ use III with $(p,q,r)=(i_0,l,z)$.
+The trace on $P_1$ plus that on $U_3$ is $b_1$, and the trace on
+$U_1$ is $a_1$. The tests follow from
+\[
+ z+b_1<15,\quad i_0+a_1\le36-l,\quad
+ l+31-i_0-z<25,\quad i_0+b_1<20 .
+\]
+Otherwise $b_1\ge y$ by the gap, and $a_1<l+b_1-16\le z+L_0$.
+Apply II to $B,C,G,A$ with $(p,q,r)=(c,l,h)$.
+The contact on $P_1$ plus that on $U_3$ is $a_1$.
+Together with the trace on $U_2$ it is at most $31-b_1$.
+The inequalities are
+\[
+ \begin{aligned}
+ l+h+a_1&<25+L_0\le26,& c+b_1&\le25-w,\\
+ c+a_1&<20-w+L_0\le21,& l+c-b_1&\le36-i_0-b_1<16,\\
+ 2l+h+31-b_1&\le56+l-z-b_1<52.&&
+ \end{aligned}
+\]
+In the last test use $l-z=16-i_0+w<6$ and $b_1>11$.
+Thus $l+z+h>25$. In the original direction this says
+$D<1+2Y-w$. Moreover $c+z\le20-w$ gives \eqref{dir}.
+
+\step{The remaining direction.}
+Now $l=x$, $i_0=y$ and $X>1$. Suppose $h<c-x+5$.
+Then $h<8-2X-Y<6$. Put $s=31-x-y$. Query $sN+1$
+points of $C\setminus B$, taking those in $CG$ first, and
+$\lceil(26-s)N\rceil$ points of $B$ including $BC,BG$.
+This fits since $x+h+s=31-y+h<26$.
+The reply $A$ has $a_1=|CA|<y$, so $a_1\le10$ by the gap.
+Also $b_1=|BA|\le5+s$. The doubles $x,a_1,b_1$ are at most 14 and
+their sum is at most $46-y<36$. Thus \cref{middle,star} give
+\[
+ b_1\ge y,\qquad a_1<x+b_1-16\le9-Y .
+\]
+Use $B,C,G$ with $(p,q,r)=(c,x,h)$. We have
+\[
+ x+h+a_1<5+c+a_1,\quad c+b_1\le28-2X-2Y<26,
+ \quad 2x+h-b_1<21,\quad x+c-b_1<16.
+\]
+The first bound uses $h<c-x+5$. Thus if $c+a_1\le21$, the first load is below 26 and row II works. Suppose then $c+a_1>21$.
+In that case $a_1>7+X+Y$ and $b_1>12+Y$.
+The priority given to $CG$ ensures $\theta=|CGA|\le\pos{c-s}\le5$.
+Write $b_*=|GA\setminus(B\cup C)|\le31-b_1-a_1$.
+In row IV the first load fits, the second is
+$a_1+b_*+h\le31-b_1+h<26$, and it dominates the third.
+The two remaining tests follow from
+\[
+ \begin{aligned}
+ a_1+\theta+2b_*+h+x
+    &\le62+\theta-a_1-2b_1+h+x<55-2X-4Y<52,\\
+ 31+c+\theta+a_1+2b_*
+    &\le93+c+\theta-a_1-2b_1<81-2X-4Y<78 .
+ \end{aligned}
+\]
+Here $2X+4Y>3$ by \eqref{bounds}. This contradiction proves \eqref{dir}.
+\end{proof}
+
+
+\section{A union bound for every test triple}\label{compact}
+
+We give the integer lemma behind the last query for clarity.
+This lemma and its balancing argument are due to Moreno Ruiz~\cite{M}.
+
+\begin{lemma}\label[lemma]{balance}
+Use point counts in this lemma. For a good triple of $k$-sets $A_i$
+write $p_i=\#P_i,\ q_i=\#U_i$ and $K=\#\bigcup A_i$.
+For a fourth edge $H$ put $h_i=\#(HP_i)$, $a_i=\#(HU_i)$,
+$w_i=\#(HA_i)$, $s=\#(H\cap\bigcup A_i)$. Put $Q=2M-k$.
+Three blocks of at most $M$ points cover all transversal pairs
+of the four edges if $K\ge2M-1$ and
+\begin{equation}\label{seven}
+ s\le3M-K,\qquad 2h_i+a_j+a_l\le Q,\qquad
+ s+w_i-h_i+q_i\le2Q
+\end{equation}
+for every $\{i,j,l\}=\{1,2,3\}$.
+\end{lemma}
+\begin{proof}
+Colour $P_i$ with $i$ and divide $U_i$ between the two other colours.
+For each colour count points outside $H$ positively and those inside
+negatively. We want all three balances at least $\rho=K-2M$.
+The contributions from $U_i$ to colours $j,l$ can be
+$r_{ij}-a_i,r_{il}-a_i$ for any nonnegative integers
+$r_{ij},r_{il}$ with $r_{ij}+r_{il}=q_i$.
+Every integer in $[-a_i,q_i-a_i]$ is attainable at $j$ by sending only
+points of the appropriate sign to $j$, and the rest to $l$.
+
+Thus colour $i$ starts at $b_i=p_i-2h_i-a_j-a_l$
+and receives units from the supplies $q_j,q_l$.
+Hall's theorem meets the demands $\pos{\rho-b_i}$ if each fits the
+other two supplies and their total is at most $q=\sum_i q_i$.
+Any two demand indices see all supplies. Unused units go to either
+allowed colour. The singleton tests are the middle inequalities of
+\eqref{seven}, since $p_i+q_j+q_l=K-k$.
+For the total, test sums of $\rho-b_i$ over every subset.
+For $\{j,l\}$ the condition reads
+\[
+ 2\rho\le q+b_j+b_l=K-p_i-(s+w_i-h_i).
+\]
+Since $K+p_i=2k+q_i$, this is the last test of \eqref{seven}.
+For all three, $3\rho\le K-2s$ is its first test.
+
+Mark all points in $H$ in the union. For each colour of balance $B_i$
+also mark $\lfloor(B_i-\rho)/2\rfloor$ of its unmarked points.
+There are enough since $\rho\ge-1$ and $B_i$ is at most the unmarked
+count. The balances with marks as negative signs are now
+$\rho+e_i$ with $e_i\in\{0,1\}$. Their sum has the parity of $K$,
+so zero or two $e_i$ are one. Give each unmarked point the block of
+its colour and each marked point the other two blocks.
+The load at $i$ is the number of marks plus its balance, hence
+$M+e_i-\tfrac12\sum_j e_j\le M$.
+Every transversal pair has different colours and at least one mark,
+so shares a block.
+\end{proof}
+
+\begin{lemma}\label[lemma]{excess}
+Return to normalized sizes. For \emph{any} good triple $B_0,E_0,W$
+with $x_0=|B_0E_0|\in\{x,y\}$ put $b=|B_0W|$, $d=|E_0W|$ and
+$\eps=41-x_0-b-d$. Then
+\begin{equation}\label{gapcost}
+ \eps\ \ge\ \min\{(y-10)/2,\ 2y-10-x_0\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The union has size $52+\eps$, with $\eps>0$ by \cref{star}.
+If \eqref{gapcost} fails, $\eps<(y-10)/2\le1$.
+Private sizes in order $B_0,E_0,W$ are
+\[
+ q_B=d-10+\eps,\qquad q_E=b-10+\eps,\qquad q_W=x_0-10+\eps .
+\]
+Since $b,d\le31-x_0$, both $q_B,q_E\le21-x_0+\eps<11<y$.
+Choose a rational $m<y$ sufficiently close to $y$ that
+\[
+ m>\max(q_B,q_E,10+2\eps),\qquad 2m>x_0+\eps+10 .
+\]
+Leave the two private parts of $B_0,E_0$ untouched, none of the private
+part of $W$, and leave the following amounts in $B_0E_0,E_0W,B_0W$, respectively.
+\[
+ u_*=x_0+5-m,\qquad v_*=(m+q_B-q_E)/2,\qquad v_*'=(m-q_B+q_E)/2.
+\]
+All are positive, $u_*<x_0$, and the other two fit since
+$m<b+d=41-x_0-\eps$ and $q_B-q_E=d-b$.
+The amounts left sum to $26+\eps$ including privates. Query the
+complement in the union, leaving exactly $\lceil u_*N\rceil$,
+$\lfloor v_*N\rfloor$, $\lfloor v_*'N\rfloor$ points on the doubles.
+The cost is less than $26N+2$. The reply $H$ has $|HW|\le m<y$,
+so $|HW|\le10$ by \cref{choose}.
+
+First check \eqref{seven} in normalized units with nominal capacity 26
+and nominal bound $h_W\le u_*$. Here $a_W=0$, $h_B+h_E\le10$.
+The first test follows from $s\le q_B+q_E+u_*+10=36+\eps-m<26-\eps$.
+For the middle tests,
+\[
+ 2u_*+q_B+q_E=31+x_0+\eps-2m<21,\qquad
+ 2v_*+q_E=m+q_B,\qquad 2v_*'+q_B=m+q_E .
+\]
+The latter two bounds need care. If $m+q_B>21$, then
+$b<10+m-x_0\le10$, and hence $q_E\le\eps<1$.
+Now use $h_B\le10$ to obtain $2h_B+q_E<21$.
+The other case follows by exchange.
+For the final tests, the left side for $W$ is bounded by
+$q_B+q_E+q_W+20=31+2\eps<42$. For $B_0$ the bound is
+\[
+ 2u_*+2v_*'+3q_B+q_E=52+2\eps-m<42.
+\]
+The argument for $E_0$ exchanges the two indices.
+
+In point counts only $h_W$ can exceed a nominal upper bound, by
+less than one point and with coefficient at most two. The right
+sides of \eqref{seven} gain at least $3,2,4$ points respectively,
+since $M-26N\ge1$. If the integer union size $K$ were below $2M-1$,
+the three halvings in \cref{star} would give integer loads at most
+$K/2+3/2\le M+1/2$, hence at most $M$. Otherwise \cref{balance} applies.
+Either gives the required contradiction.
+\end{proof}
+
+
+\section{Three comparisons}\label{cross}
+
+Put
+\[
+ e=(1+Y)/2,\qquad e_0=\min(e,1+2Y-X),\qquad
+ \lambda_I=\min(1,1+2Y-X),\quad
+ \lambda_F=\min(1,1+2X-3Y).
+\]
+All are nonnegative by \eqref{box} and \eqref{bounds}. Define
+\begin{equation}\label{bcap}
+ B_G=9+3Y-2X-2w-R-e_0,\qquad B_I=9+3X-2Y-2w-S-e .
+\end{equation}
+We make one query per row of the table. In the first row use the
+original direction and in the others interchange $C,E$. The two
+entries in the first column are the local first reply and a second
+anchor $A$. The remaining columns are given in the original variables.
+\begin{center}
+\begin{tabular}{@{}c c c c c c c@{}}
+\toprule
+Ordered pair & $x_0=|BE|$ & $m=|BA|$ & $n=|EA|$ & $a_0=|\U A|$
+ & $\lambda$ & $B_*$\\
+\midrule
+$(G,I)$ & $x$ & $h'$ & $c'$ & $a'$ & $\lambda_I$ & $B_G$\\
+$(I,G)$ & $y$ & $h$ & $c$ & $a$ & $1$ & $B_I$\\
+$(I,F)$ & $y$ & $q$ & $p$ & $o$ & $\lambda_F$ & $B_I$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label[lemma]{rows}
+In each row at least one of the following inequalities holds.
+\begin{equation}\label{branches}
+\begin{array}{ll}
+ (1)\quad n-m>x_0-5, & (2)\quad n+B_*>21,\\
+ (3)\quad m+a_0+\lambda<10+B_*,&
+ (4)\quad n+a_0+\lambda<20.5.
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $G$ as local name for the first reply in the row, $l=|BC|$,
+and $g,h,a,u,v$ locally. The second anchor $A$ avoids $\X=BE$.
+Query $\X,\U$, an amount $\alpha=26-x_0-u-\lambda$
+of $\Z$ containing $\Z G\cup\Z A$, and up to $\lambda$ of
+$A\setminus(B\cup C\cup E)$, taking all of this last set if smaller.
+Only the last two cuts need ceilings.
+
+Indeed $\alpha=z-5+l-x_0-\lambda<z$.
+In row one $\alpha=1+2Y-w-\lambda_I\ge X-w$,
+which covers both reserved prefixes. In the second row
+$\alpha=2X-w\ge X-w$. In the third,
+$\alpha\ge\max(2X-w,3Y-w)$. Here the original $I,F$ reservations
+have union of size at most
+$\max(X-w,2g_{\rm orig}+\ell)\le\max(X-w,3Y-2w)$
+by the consecutive choice for $G,F$.
+All three queries are feasible.
+
+\step{Two blocks.}
+For the reply $W$ put $\beta=|\Y W|$, $\zeta=|\Z W|$,
+$b=|BW|$, $v_1=|\V W|$. The pairs for $B,C,E,G,W$ are contained in
+\[
+ \Y W\times\V G,\quad \Y\times\V GW,\quad
+ \Z G\times\D W,\quad \X G\times\Y W,\quad
+ \Z G\times\Y W,\quad \X G\times\Z W .
+\]
+This list follows from the pairs of $B,C,E$, since $G$ misses
+$\Y,\D$ and $W$ misses $\X,\U,\Z G$.
+Start two blocks with $\Y\cup\V G$ and $\Y W\cup\X G\cup\Z W$.
+Both fit, since $l+v<25$ and
+\[
+ \beta+\zeta+h\le l+z-\alpha+h=5+x_0+\lambda+h\le26 .
+\]
+The set $\Y W$ is in both blocks. Thus we may place $\Z G$ and
+$\D W$ together in either one, or duplicate $\Z G$ and divide
+$\D W$ between them. If the joint free space is at least
+$2|\Z G|+|\D W|$, one option always works. Indeed, when one block
+cannot accept $\Z G$, the other can take the whole product.
+
+Consequently $52<l+a+2g+h+b+\zeta$.
+The good triple $B,E,W$ has doubles $x_0,b,\zeta+v_1$.
+Its excess $\eps$ in \cref{excess} is at least $e_0$ in the first
+row and at least $e$ in the other two. Substitution gives
+\begin{equation}\label{smallv}
+ v_1<l+a+2g+h-x_0-11-\eps\le B_* .
+\end{equation}
+
+\step{Three blocks.}
+Use the pivot assignment of~\cite{C,M} on $B,E,A,W$ with the
+\emph{same} $W$ in this row. Put
+\[
+ M_1=BA,\quad N_1=EA,\quad B_1=B\setminus(E\cup A),\quad
+ O=A\setminus(B\cup E),\quad \delta=|OW|,\quad \nu=|N_1W|.
+\]
+Then
+\begin{equation}\label{pivtr}
+ \delta\le\pos{31-m-n-a_0-\lambda},\qquad \nu\le v_1<B_* .
+\end{equation}
+Indeed $W$ misses $\U$ and $\Z A$. Start with
+\[
+ N_1\cup B_1,\qquad M_1\cup OW\cup N_1W,\qquad M_1\cup OW .
+\]
+Split $\X$ between options $2/13$. Divide
+$E\setminus(\X\cup N_1W)$ between 2 and 3. In particular,
+each point of $N_1\setminus W$ keeps block 1 and receives either 2 or 3.
+Every point of $E$ now lies in 2 or 3. These choices cover
+$N_1W\times B$, $N_1\times B_1W$, $M_1\times EW$,
+$M_1W\times E$, and $\X\times OW$, which exhaust the possibilities.
+The sufficient tests are
+\[
+ n+31-x_0-m\le26,\quad m+\delta+\nu\le26,\quad
+ n+\delta+\nu\le21,\quad m+\delta\le10.5 .
+\]
+The first two check the starting loads. The third gives room for
+$\X$ in blocks 1 and 2. Send as much as possible to 2.
+If anything goes to $13$, block 2 is full, and block 3 fits
+by the last inequality, since the final sum for 2 and 3 is
+$31+2m+2\delta$. The same sum permits the remaining division. Both splits are binary.
+
+The last test implies the second since $\nu\le v<14$.
+Failure of the first gives (1). As $m\le9$, failure of the last
+gives (4) by \eqref{pivtr}. Failure of the third gives (2) or (3),
+according to which term realizes the positive part in \eqref{pivtr}.
+\end{proof}
+
+
+\section{Incompatibility of the comparisons}\label{final}
+
+Name a row by its \emph{second} anchor, so the row order is $I,G,F$.
+For example, $G2$ means alternative (2) with $A=G$. Put
+\[
+ T=1-4X+2Y+2w,\quad T'=1-4Y+2X+2w,\quad
+ r_0=5.5-X-Y,\quad s_0=r_0-\pos{X-2Y}.
+\]
+We have $r_0\ge3.5$ since $X+Y\le2$, and $s_0>3$.
+For the latter, when $X>2Y$ use $s_0=5.5-2X+Y$ and \eqref{bounds}.
+
+\step{Comparing the first replies.}
+The alternatives $G1,I1$ are excluded by \cref{ori}.
+Substitution of the table into \eqref{branches}, with \eqref{base},
+now gives
+\begin{equation}\label{chart}
+\begin{array}{ll}
+ G2:\ R\ge\gamma>S+T+e, & I2:\ S\ge\gamma'>R+T'+e_0,\\
+ G3:\ R>S+T+e+1, & I3:\ S>R+T'+e_0+\lambda_I,\\
+ G4:\ R>2.5+X+D+\gamma>r_0,
+ & I4:\ S>1.5+Y+D'+\gamma'+\lambda_I>s_0 .
+\end{array}
+\end{equation}
+For example $h+a=20-X-R$ gives $G3$. The extra unit there is the
+allowance on the exterior of $G$.
+
+At least one of $G4,I4$ must occur. Otherwise
+$R>S+T+e$ and $S>R+T'+e_0$.
+If $e_0=e$, then $T+T'+2e=3-2X-Y+4w>0$, a contradiction.
+If $e_0<e$, then $X>1/2+3Y/2$ and
+$T'+e_0=2+X-2Y+2w>J'$. Thus $I2$ is impossible.
+Using $I3$ and $\lambda_I=e_0$ gives a contradiction because
+\[
+ T+T'+e+2e_0=4.5-4X+2.5Y+4w>0 .
+\]
+Indeed this is immediate for $X\le1$. For $X>1$ the three lines
+of \eqref{ranges} all give $Y>(X+1)/7$, and $X<4/3$.
+
+\step{The last row.}
+We show that each possibility for $F$ rules out \emph{both}
+$G4$ and $I4$. We use
+\begin{equation}\label{Duses}
+ D+3\ell\le1+2Y,\qquad
+ D+2\ell\le 1+2Y-\eta,\qquad
+ \eta=\begin{cases}1&\ell>0,\\0&\ell=0.\end{cases}
+\end{equation}
+These follow from \cref{ori} for $\ell=0$ and $D=Y-\ell$ otherwise.
+
+\step{Case $F1$.}
+Here $p-q>6+Y$, so $q<8-X-2Y+\ell$.
+The left side of \eqref{caseA} is less than $19-Y+2\ell\le20$.
+Use \eqref{caseB} with $L\le q+a+o$, $a=11+D-R$ and
+$o\le14-2X-Y+w$ to get
+\[
+ R<1-3X+Y+D+4\ell-3w .
+\]
+For $\ell=0$ this gives $R<2-3X+3Y\le2$. For $\ell>0$ it gives
+$R<1-3X+5Y\le3$. Thus $G4$ fails. By \eqref{chart},
+$S<R-T-e$, giving respectively $S<1+X+Y-e$ or $S<X+3Y-e$.
+Both are at most 3 since $X+Y\le2$ and $Y\le1$. This excludes $I4$.
+
+\step{Case $F2$.}
+Now $p+B_I>21$. Using $p\le14-X$ gives
+\begin{equation}\label{Supper}
+ S<1.5+2X-2.5Y-2w .
+\end{equation}
+This is below $r_0$ since $3X<4$. If $I4$ holds, we therefore have
+$X>2Y$, $S>5.5-2X+Y$, and
+\begin{equation}\label{plower}
+ p>18-5X+3.5Y+2w,\qquad 4X-3.5Y>4 .
+\end{equation}
+In A, $q>10-X-Y+w-\ell$.
+From \eqref{LF} and $L\le q+2o\le62-2p-q$ we get
+$p<10.5+0.5X+4Y-2w$.
+Together with \eqref{plower} this gives $11X+Y>15$,
+whereas $11X+Y\le9X+3<15$.
+In B, use $L\le31-p+o$ and \eqref{Fdata} to get
+$p<13-2X+6Y-3w$. Hence $3X+2.5Y>5$.
+Seven times this inequality plus five times the second in
+\eqref{plower} gives $41X>55$, again impossible.
+Thus $I4$ fails. Then $R<S-T'-e_0<0.5+1.5Y\le2$ by
+\eqref{Supper}, excluding $G4$.
+
+\step{Case $F3$.}
+Use $q+o+\lambda_F<10+B_I$ and $L\le q+o+11+D-R$ in
+\eqref{LF}. By \eqref{Duses},
+\[
+ R+S<-1+3X+2Y+D+2\ell-e-\lambda_F-5w
+ \le3X+4Y-e-\lambda_F-\eta\le6 .
+\]
+For the last bound use $2X+Y\le3$ and $Y\le1$.
+Hence $G4,I4$ cannot both hold.
+If $G4$ holds, then $S>R+T'+e_0$ and
+\[
+ 2R<X+8Y-1-e\le7 ,
+\]
+contrary to $R>r_0$. If $I4$ holds, then $R>S+T+e$ and
+\[
+ 2S<7X+Y-2-\lambda_F-\eta .
+\]
+For $X\le2Y$, this is at most $2s_0$, since
+$9X+3Y\le9+3X<13$. For $X>2Y$ we have $\lambda_F=1$,
+and the comparison to $2s_0$ reduces to $11X-Y\le14+\eta$.
+When $\eta=1$ use $X<4/3$. Otherwise $\ell=0$ gives $X<11/9$.
+This excludes $I4$ as well.
+
+\step{Case $F4$.}
+We have $o<9.5-X-\lambda_F$ by $p\ge x$.
+Use $q<9-X+\ell$ and $L\le q+a+o$ in \eqref{LF}.
+Then \eqref{Duses} gives
+\[
+ R<-1.5-2X+4Y+D+3\ell-\lambda_F-3w
+ \le-0.5-2X+6Y-\lambda_F\le3.5 .
+\]
+Thus $G4$ fails and $S<R-T-e<-2+2X+3.5Y-\lambda_F$.
+This is at most $3.5$ by $2X+Y\le3$, $Y\le1$.
+If $X>2Y$, then $Y<0.6$ and $X<4/3$, making the bound less than 3.
+In either case $S\le s_0$, excluding $I4$.
+
+The four cases exhaust \cref{rows}. Each contradicts the necessity of $G4$ or $I4$.
+This proves \cref{main}. \hfill$\square$
+
+
+\medskip
+\noindent\phantomsection\label{credit}\textbf{Contributions and AI use.}
+Juan Camilo Osorio Oviedo commissioned this investigation and authorized
+the submission. OpenAI Codex developed the mathematical argument,
+manuscript and checks. Separate AI agents reviewed the argument
+adversarially. Human peer review and verification in a proof assistant
+remain outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{B} T. F. Bloom,
+\href{https://www.erdosproblems.com/644}{Erd\H{o}s problem 644}.
+See also the \href{https://erdosproblemaday.com/problem/644}{problem statement and submissions}.
+\bibitem{C} K. Crick,
+\href{https://doi.org/10.5281/zenodo.25382787}{A four-test upper bound on transversal numbers of
+$k$-uniform hypergraphs with property $(7,2)$}, v1.3.0, December 2026.
+\bibitem{F} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$},
+\emph{Discrete Math.} 207 (1999), 277--284.
+\bibitem{M} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.tex}{A bound of $157/187$ for property $(7,2)$},
+21 December 2026. In particular, the selection and assignment lemmas,
+the comparisons in both directions and the integer balancing argument.
+\bibitem{S} skyvegetable666,
+\href{https://github.com/skyvegetable666/erdos-644-11-over-13/blob/main/PROOF.md}{A computer-assisted bound for property $(7,2)$},
+October 2026.
+\bibitem{X} C. Xiang,
+\href{https://aixiv.online/pdf/2612.03865v1}{Kernel-verified transversal upper bounds for
+uniform hypergraphs with properties $(7,2)$ and $(8,2)$}, December 2026.
+\end{thebibliography}
+\end{document}

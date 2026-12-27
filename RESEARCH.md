@@ -42,3 +42,13 @@ Separate AI reviews covered the realization argument, the selection inequalities
 ## Next question
 
 Can one allow a large occupancy in several small blocks at once? A profile can then have more than one entry above two thirds of the block size, and choosing its distinguished block no longer gives the off-diagonal estimates used by the selection lemma. The general problem also allows arbitrary subfamilies inside the profile classes.
+
+## An unrestricted bound
+
+The [third paper](unrestricted/unrestricted.pdf) proves $\tau\le\lceil26k/31\rceil+1$ without a block assumption. We started with the [157/187 argument](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.tex). Trying the new scale with the earlier two-block loads left feasible real sizes in the reverse direction. The product of two traces can instead travel as a whole. A second obstacle was an overloaded block in the four-edge comparison for $X>1$. Cutting the intersection first controls the number of points needed in all three blocks, which makes a new assignment possible.
+
+We first tested the necessary conditions using exact linear real arithmetic. The proof now gives a direct comparison, with [checkable integer weights](unrestricted/certificates.json) for a separate verification of the last part. The nested reservations are important. The position of the second reservation in the original direction controls how much of the overlap has to be removed in the third comparison. The incidence check detected a transcription error in row III of the original draft. Both $P_3$ and $A_3$ go to block 1, consistent with the load calculation.
+
+A reviewer found an incorrect intermediate estimate for the first load in the reverse direction. The proof now uses the assumption $h<c-x+5$ directly. It implies $x+h+a_1<5+c+a_1$, so row II works when $c+a_1\le21$. Otherwise row IV applies. The [direction check](unrestricted/direction.py) tests both alternatives.
+
+The conjectured coefficient is $3/4$. Moving below $26/31$ by just rescaling encounters a boundary at $2X+Y=3$, $X=Y=1$ in the current units. The restriction on the union of a test triple and the disjunctions from the second reply then lose their margins at the same time. A further question is whether the actual test edges carry additional constraints beyond their scalar intersection sizes.

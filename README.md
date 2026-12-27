@@ -1,4 +1,20 @@
-# Seven edges in three arbitrary blocks
+# Seven-edge transversals and Erdős problem 644
+
+Juan Camilo Osorio Oviedo · Research notes and reproducible checks
+
+## Arbitrary families
+
+[**A 26/31 bound for seven-edge transversals**](unrestricted/unrestricted.pdf) · [Proof and code](unrestricted/)
+
+If every seven or fewer edges of a $k$-uniform hypergraph are met by at most two points, then
+
+$$
+\tau(\mathcal H)\le\left\lceil\frac{26k}{31}\right\rceil+1.
+$$
+
+This improves the unrestricted coefficient $157/187$ of [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.tex) by $5/5797$. Section 6 of the paper gives the final comparison directly. The supplementary files include 576 exact linear-combination certificates and a standard-library checker. The $3/4$ asymptotic conjecture remains open in this work.
+
+## Seven edges in three arbitrary blocks
 
 Juan Camilo Osorio Oviedo · 27 December 2026
 
