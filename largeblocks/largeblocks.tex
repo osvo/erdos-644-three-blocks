@@ -1,0 +1,503 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Six columns suffice for large-block transversals},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Selecting at most six columns}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ltau}{\floor{3k/4}+5}
+\newcommand{\plus}[1]{\left(#1\right)_+}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 644\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}Six columns suffice for large-block transversals}\\[9pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 27 December 2026\quad$\cdot$\quad Computer-assisted research note}
+\end{center}
+\begin{abstract}
+Let a family of $k$-sets be invariant under permutations within the
+blocks of a partition. Suppose that every seven or fewer members
+can be hit by two points. If every block has size at least $3k/4$,
+we prove that $\ltau$ points hit the whole family.
+The bound is independent of the number of blocks. It also allows
+smaller blocks under an occupancy condition. We give a construction
+on three pairs of positions and reduce the selection of profiles
+to three finite checks in real linear arithmetic.
+\end{abstract}
+
+\section{The class of families}
+
+Write $\tau(\HH)$ for the minimum size of a set meeting every edge of
+a finite hypergraph $\HH$. Write $P_7$ if every subfamily of at most
+seven edges has transversal number at most two. One question in
+Erd\H os problem 644 \cite{Problem,FKW} asks whether the maximum of
+$\tau$ for $k$-uniform families with $P_7$ is $(3/4+o(1))k$.
+
+Partition a finite vertex set into nonempty blocks $V_i$ of sizes $n_i$.
+A \emph{profile} gives the number of points of an edge in each block.
+For any collection of feasible profiles summing to $k$, include
+\emph{all} sets of these profiles. Call a block large if $n_i\ge3k/4$.
+Throughout, every smaller block must be \emph{light}, meaning that
+every profile uses at most $\floor{n_i/2}$ of its points, and uses
+none if $n_i=2$.
+
+\begin{theorem}\label{main}
+For $k\ge1$ every such family with $P_7$ satisfies
+$\tau(\HH)\le\ltau$.
+\end{theorem}
+
+For blocks each of size at least $k$, Plasma AI \cite{Plasma}
+obtained a bound depending on the number of blocks and Moreno Ruiz
+\cite{Moreno} obtained $\floor{(3k+5)/4}$. Our previous note
+\cite{Three} treated three blocks of arbitrary sizes. Here the
+number of blocks is arbitrary and the size threshold is $3k/4$.
+The unrestricted question remains open in this work.
+The complete family on $\ceil{7k/4}-1$ points has
+$\tau=\ceil{3k/4}$. It has $P_7$ because among seven rows,
+allowing repetitions, some point is used at least five times and
+any two remaining sets intersect. Thus the leading coefficient is sharp.
+
+\paragraph{How we use completeness.}
+A list of nonnegative integer quotas $b_i\le n_i$ with
+$\sum b_i<\tau$ allows a profile $p$ with $p_i\le n_i-b_i$
+throughout. Indeed an edge avoids any prescribed $b_i$ vertices
+in each block. Once the profiles are chosen we can assign the
+actual points independently in each block.
+
+\section{Seven positions and three pairs}\label{sec:three}
+
+The support of a vertex is the set of rows containing it. We seek
+seven rows for which no two supports cover all positions. Repetitions
+are harmless since they do not affect the minimum transversal.
+Divide the first six positions into three pairs.
+Allow the four-sets $Q_j$ omitting the last row and
+pair $j$, together with all sets of size at most three that, if
+containing the last row, take at most one member of each pair.
+Two small supports cover at most six positions. Two four-sets miss
+the last row, and a partner of $Q_j$ would have to take the last
+row and both members of pair $j$.
+
+Use two copies each of three profiles $A,B,D$, paired
+as $AB,AD,BD$. In a block of size $n$ sort the three entries as
+$n\ge x\ge y\ge z\ge0$, and let $s=x+y+z$. Define
+\begin{equation}\label{t}
+ t=\max\{0,s-n,2x+2y-2n,3x+2y+z-3n\}.
+\end{equation}
+Let $T=t+1$ if $n=3v+2$ and $x=y=z=2v+1$ for some integer $v\ge0$,
+and $T=t$ otherwise. In the exceptional case $t=n-1$.
+
+\begin{lemma}\label{three}
+For integer entries and any integer $0\le c\le n-T$, the six demands
+in the prescribed pairs and last-row demand $c$ can be realized on
+$n$ vertices using the allowed supports.
+\end{lemma}
+
+\begin{proof}
+Put $Q=\max\{0,2s-3n+c\}$. For pair $j$ write its entries as
+$u_j\ge v_j$. We first show that one can choose integers $q_j$
+summing to $Q$ in the intervals
+\[
+ L_j=\max(0,Q-v_j)\le q_j\le
+ U_j=\min\{n-u_j,n-(u_j+v_j+c)/2\}.
+\]
+In the real domain $0\le c\le n-t$, we have
+\begin{equation}\label{convex}
+ Q+c\le n,\qquad L_j\le U_j,\qquad Q\le\sum U_j,\qquad
+ Q\le2z,\qquad 2Q\le y+2z .
+\end{equation}
+The last two are equivalent to $\sum L_j\le Q$, since the three
+lower demands $v_j$ are $y,z,z$.
+
+Here are details of the convexity check. Normalize to $n=1$,
+using $1\ge x\ge y\ge z\ge0$, $0\le c\le1$,
+$s+c\le2$, $2x+2y+c\le3$, $3x+2y+z+c\le4$.
+Solving each choice of four independent equalities from these nine
+bounds and retaining feasible points gives the following vertices.
+Each column lists the numerator entries with common denominator $n$.
+\begin{center}
+\begin{tabular}{@{}c*{12}{r}@{}}
+\toprule
+$n$&1&1&3&2&3&3&4&4&1&1&3&2\\
+\midrule
+$x$&0&0&1&1&2&2&3&3&1&1&3&2\\
+$y$&0&0&1&1&2&2&3&3&0&0&1&1\\
+$z$&0&0&1&0&1&2&0&1&0&0&1&0\\
+$c$&0&1&3&2&1&0&0&0&0&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution gives \eqref{convex}, with $Q<\sum U_j$ whenever
+$c>0$. These checks suffice because $Q,L_j$ are convex and $U_j$
+concave with the pairs indexed by their sorted entries. A point
+with $c>0$ must give positive weight to a vertex with $c>0$.
+The script \texttt{vertices.py} reproduces the elimination over the rationals.
+
+Return to the integers. For $c=0$ all upper endpoints are integral.
+For $c>0$ if at least one is integral, rounding down loses at most
+one in total, so the strict inequality suffices. Otherwise the three
+upper endpoints equal $n-(u_j+v_j+c)/2$ with fractional part $1/2$.
+For $Q>0$ their sum exceeds $Q$ by
+\[
+ 6n-3s-5c/2\ \ge\ c/2.
+\]
+For $c\ge2$ this half-integer is at least $3/2$. For $c=1$,
+nonintegrality requires $u_j-v_j<c$ in every pair, so $x=y=z$.
+Equality $s+c=2n$ would give the excluded exception, and otherwise
+the excess is at least $7/2$. For $Q=0$ take all $q_j=0$.
+Thus the integer intervals permit the required sum.
+
+Use $q_j$ vertices of type $Q_j$. Mark $c$ of the $N=n-Q$ remaining
+vertices for the last row. Subtract $Q-q_j$ from both demands of
+each pair $j$. The remaining demands are nonnegative, individually
+at most $N$, at most $2N-c$ per pair, and at most $3N-c$ in all
+since $2s-4Q\le3N-c$.
+
+These are the required flow inequalities. Join a source to
+the six row nodes with their outstanding demands. Each unmarked vertex
+can take three different rows and each marked vertex can take two
+from different pairs. Use arcs of capacity one from rows, inserting a
+capacity-one intermediate node per pair at each marked vertex. For
+a subset $J$ of rows meeting $p(J)$ pairs, the downstream capacity is
+\[
+ (N-c)\min(3,|J|)+c\min(2,p(J)).
+\]
+For one or two rows use the individual or pair bounds, and for three
+or more use the total. The integral max-flow theorem gives the assignment.
+\end{proof}
+
+\section{Two ways to select a final row}\label{sec:test}
+Assume for a contradiction that $P_7$ holds and $\tau>3k/4+5$.
+We may take $k\ge4$, since a maximal disjoint subfamily has at
+most two members and its union hits every edge.
+Besides the three-profile cost \eqref{t} we use the pair cost
+from \cite[Lemma~3]{Three}. For entries $a,b$ in a block of size $n$,
+let $M=\max(a,b)$ and $m=\min(a,b)$. Put
+\begin{equation}\label{p}
+ p=\max\{0,3(a+b)/2-n,3M+3m/2-2n\}.
+\end{equation}
+That lemma uses three copies per profile, pairing each copy of the
+first with one of the second. It allows any last entry at most
+$n-\ceil p$ with the supports of Section~\ref{sec:three}, except
+that one must add one to the quota $\ceil p$ if $n=3v+2$ and
+$a=b=2v+1$. In this case $p=n-1$.
+
+\begin{lemma}\label{budget}
+Neither a pair with $\sum_{\rm large} p\le3k/4$
+nor a triple with $\sum_{\rm large} t\le3k/4$ can exist.
+\end{lemma}
+\begin{proof}
+Every large block can supply its quota after rounding, including
+the exceptional cases. A positive $p$ requires $a+b>2n/3$, and
+a positive $t$ requires $s>n$. As the entries in each profile sum
+to $k$, at most three large blocks cost anything in either test.
+The total after rounding and corrections is at most $3k/4+3<\tau$.
+
+Light blocks need no quota. Indeed if $a=\floor{n/2}$ for $n\ne2$,
+then at equal demands $a$ both \eqref{t} and \eqref{p} are at most
+$n-a$. There is no exceptional correction since $2v+1>(3v+2)/2$
+for $v>0$. Realize seven equal demands and delete incidences.
+For $n=2$ in a light block there are no demands.
+
+Choose the last profile by avoiding the quotas in the large blocks.
+Apply the corresponding construction block by block with the same
+pairs of positions. Two points cannot cover the seven rows, contrary to $P_7$.
+\end{proof}
+
+\section{High entries and the reduction to six columns}
+
+An entry is \emph{high} if it exceeds two thirds of its block size.
+It must be in a large block and exceeds $k/2$, so a profile can have
+at most one. For each of the $m$ columns ever high, choose a profile
+$P_i$ with the least high entry $h_i$ there. Write
+\begin{equation}\label{weights}
+ w_i=n_i-h_i,\qquad e_i=h_i-2w_i>0,\qquad
+ n_i=3w_i+e_i,\qquad h_i=2w_i+e_i.
+\end{equation}
+Order these columns so that $w_1\ge\cdots\ge w_m$.
+
+We use the Fano plane on seven positions given by the nonzero
+vectors in $\mathbb F_2^3$, with lines $\{a,b,a+b\}$ for distinct
+$a,b$. Two lines always meet. Thus it suffices to make each vertex
+absent from some line of rows.
+
+\begin{lemma}\label{balance}
+If $m\le5$, then $\sum_{i=1}^m w_i>3k/4$.
+\end{lemma}
+\begin{proof}
+Suppose a profile $x$ is high nowhere. We adapt the balanced-profile
+construction of Moreno Ruiz \cite[Section~2]{Moreno}. Put three copies
+of $x$ on one line. In block $i$ take a pool of $u_i=\ceil{3x_i/2}$
+vertices, at most $n_i$. Skip empty pools. Use consecutive cyclic
+runs of length $x_i$, one per row. Every vertex in a pool occurs at
+most twice. Assign it to one line position that omits it.
+
+Each such position gives a perfect matching on the four outside
+positions, from the other two lines through it. These are the three
+different perfect matchings. With any group of $u$ pooled vertices,
+pair the vertices assigned to each position and require the two
+vertices in each pair to be omitted on opposite edges of its matching.
+For at most two leftovers choose any matching edges, and for three
+choose a triangle. Each outside row is asked to omit at most
+$(u-\ell)/2+\min(\ell,2)\le u/2+1$ vertices when there are $\ell$
+leftovers. Each pooled vertex will then miss a line.
+
+Treat each light block separately. The local load is at most
+$\floor{u_i/2+1}\le x_i$ for $x_i\ge2$. For $x_i=1$ the load is at
+most two, allowed since $n_i\ge3$. For $x_i=0$ the load is zero.
+Hence any outside profile can meet these omissions. Also set aside
+each large block never high with $u_i\le n_i/3$, since there every
+profile can avoid the whole pool.
+
+Group all remaining pooled vertices together. Besides the at most
+five columns ever high, each remaining block has
+$x_i>k/6-1/3\ge k/12$, hence there are at most eleven more.
+Each outside row therefore needs at most
+$3k/4+16/4+1<\tau$ omissions in this group.
+Choose a profile for that row by avoiding the indicated vertices,
+then meet the local conditions in the blocks set aside.
+Vertices outside the pools miss the initial line. This contradicts $P_7$.
+
+Thus every profile is high somewhere, and $w_i+1$ points in each
+of the $m$ columns hit all edges. Since $\sum w_i+m\ge\tau$,
+the result follows.
+\end{proof}
+
+\paragraph{Normalization.}
+For the selection argument scale \emph{all} sizes, entries and raw
+costs by $4/k$. Each row now sums to $4$, the large sizes are at
+least $3$, and the forbidden budget in Lemma~\ref{budget} is $3$.
+Each $h_i>2$ and each off-diagonal entry of $P_i$ is below $2$.
+For the pair $i,j$ the cost from the two main columns is
+\[
+ B_{ij}=e_i+e_j+\tfrac32\big(P_i(j)+P_j(i)\big).
+\]
+In every other large column of size $n$ it is
+$\plus{3(a+b)/2-n}$, where $u_+=\max(0,u)$.
+At most one of these other columns has positive cost since less than
+four units of mass remain and each positive cost needs more than two.
+Using the profile sums we obtain the upper bound on the total
+\begin{equation}\label{discount}
+ 12-3(w_i+w_j)-(e_i+e_j)/2.
+\end{equation}
+In any one other large column we can further subtract
+$\min(3(a+b)/2,n)$ from \eqref{discount}, which charged
+$3(a+b)/2$ there.
+
+\begin{lemma}\label{short}
+No set of at most three high columns has $w$-sum at least $3$.
+\end{lemma}
+\begin{proof}
+One column has $w_i<h_i/2\le2$. For two columns use
+\eqref{discount}. Consider three with sum at least $3$.
+If in one of them, say $l$, the off-diagonal entries of the
+other two profiles sum to more than $2w_l$, use the pair of
+those two profiles. The further subtraction in column $l$ is
+at least $3w_l$, which suffices by Lemma~\ref{budget}.
+
+Otherwise arrange three copies of one profile on a noncollinear
+triple of Fano positions, and two copies each of the others on the
+remaining four. We now check the integral conditions of
+\cite[Lemma~2]{Three} in \emph{original units}. They allow a realization
+with each vertex missing a line whenever each line demand is at most
+$2n$ and the total at most $4n-2$ in a block of size $n$.
+
+In a selected column $i$ let $s_i$ be the sum of the two cross entries.
+No line is monochromatic, so the line demand is at most
+$2h_i+s_i\le2n_i$. The total is at most
+$\max(3h_i+2s_i,2h_i+3s_i)<10n_i/3$ since $s_i\le2w_i$ and
+$h_i= n_i-w_i$. This suffices since $n_i\ge3$.
+In a light block use $7\floor{n/2}\le4n-2$ for $n\ge3$ and the
+zero demands for $n\le2$. Its line condition follows immediately.
+
+In any remaining large block all three entries are below $k/2$,
+so each line fits. If the total exceeds $4n-2$, every two of
+the entries must sum to at least $k/2$. Otherwise all three
+sum to less than $k$, and the total is at most $3k-3$.
+Returning to \emph{scaled units}, use the two profiles with largest
+$w$, whose $w$-sum is at least $2$. This remaining block gives a
+further subtraction of at least $3$ in \eqref{discount}, a contradiction.
+Thus all seven rows can be realized on the Fano plane, again impossible.
+\end{proof}
+
+\section{The three finite checks}\label{finite}
+If some initial segment of at most five weights has sum at least
+$3$, take the shortest one. Its length $r$ is four or five by
+Lemma~\ref{short}. Otherwise $m\ge6$ by Lemma~\ref{balance} and we
+take $r=6$. This uses only the first six columns even for unbounded $m$.
+
+For any triple $I$ of the $r$ selected indices, put $y,z$ equal to
+the two off-diagonal entries of that triple in a column $b\in I$,
+in either order. Substitution in \eqref{t} gives
+\begin{align}
+ F_b={}&\max\{0,y+z-w_b,2y-2w_b,2z-2w_b,
+                 2y+z-3w_b,2z+y-3w_b\}\notag\\
+ \le{}& 2\plus{y+z-w_b}=:G_b. \label{upper}
+\end{align}
+In every other large column the entries are below $2$, so
+$3x+2y+z-3n\le s-n$ in the sorted notation of \eqref{t}.
+A positive cost requires $s>n\ge3$. Less than six units remain
+outside $I$, so at most one such column costs anything.
+For $i\in I$ let $X_i$ denote the mass of row $i$ outside $I$.
+An upper bound on the total outside cost is
+\begin{equation}\label{outside}
+ O_I=\max\left(\{0,\sum_{i\in I}X_i-3\}
+       \cup\{2(X_i+X_j-3):i,j\in I,\ i<j\}\right).
+\end{equation}
+This bound allows all the mass outside $I$ to be in the same column.
+
+\begin{lemma}[Finite selection]\label{selection}
+Each of the following three systems is infeasible over the reals.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For $r=4$, use nonnegative rows $R_i$ of length $r+1$ with
+sum $4$ and nonincreasing weights $w_i\ge0$ for $1\le i\le r$.
+Let $h_i=R_i(i)$, $e_i=h_i-2w_i$. Require $h_i+w_i\ge3$,
+$e_i>0$ and $\sum w_i\ge3$. For every $i<j$ require
+\begin{equation}\label{pairfail}
+ B_{ij}>3\quad\text{or}\quad
+ 2B_{ij}+3(R_i(b)+R_j(b))>12
+ \quad\text{for some }b\notin\{i,j\},
+\end{equation}
+using $R$ for $P$ in $B_{ij}$ and allowing $b=r+1$.
+For every triple $I$ require
+$O_I+\sum_{b\in I}F_b>3$ with the entries from $R$.
+\item For $r=5$, use the same system with
+$\sum_{i=1}^4w_i\le3$ added, and replace $F_b$ by $G_b$.
+\item For $r=6$, use nonincreasing $1\ge w_i\ge0$ with
+$\sum_{i=1}^5w_i\le3$. Take a nonnegative six-by-six array with
+zero diagonal and row sums at most $1+w_i$.
+Require just the triple inequalities $O_I+\sum_{b\in I}G_b>3$,
+using $X_i=1+w_i-\sum_{b\in I}R_i(b)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+The accompanying \texttt{selection.py} uses quantifier-free linear
+real arithmetic. Its functions \texttt{data}, \texttt{pair\_failure}
+and \texttt{triple\_failure} generate the restrictions just listed.
+For the $G_b$ inequalities expand each sum of maxima as the maximum
+over $2^3\cdot5$ choices, omitting the all-zero choice.
+For $r=4$ include the redundant $G_b$ inequalities and introduce four
+variables per triple, one per maximum in $O_I+\sum F_b$.
+Require each variable to equal some term of its maximum and their
+sum to exceed $3$. Such choices exist precisely when the sum of the
+maxima exceeds $3$. For $r=6$ the program uses $X_i-1$ in
+\eqref{outside}, substituting for $X_i$ throughout.
+
+Running \texttt{python selection.py} with Z3 5.5.0.0 gives
+\texttt{unsat} in all three cases. The files can be exported in
+SMT-LIB format using \texttt{--engine export --export formulas}.
+There is no discretization, tolerance or cutoff on $k$ in these tests.
+The proof relies on the solver results.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+For $r=4,5$ take the $r$ selected profiles restricted to the chosen
+columns, placing the sum of all remaining entries in column $r+1$.
+If a pair fails the budget test then \eqref{pairfail} holds, since
+at most one other large column has positive cost, it has size at
+least $3$, and aggregation can only increase its two entries.
+If a triple fails, its inequality follows from \eqref{upper}
+and \eqref{outside}. Thus Lemma~\ref{budget} would give a feasible
+system in Lemma~\ref{selection}.
+
+For $r=6$ replace each selected $w_i$ by $\min(w_i,1)$. Keep just the
+off-diagonal entries in the six selected columns. Their row sum is
+at most $4-h_i$, which is below $2$ and at most $1+w_i$ before
+clipping, hence at most $1+w_i$ after clipping as well. Decreasing a
+weight in \eqref{upper} only increases the upper bound $G_b$.
+For each triple its new $X_i$ bounds the actual outside mass from
+above. The third system would therefore be feasible, again a
+contradiction.
+\end{proof}
+
+\clearpage
+\section{Examples of the two selection methods}
+All numbers in this section are in original units.
+
+\paragraph{A triple improves on every pair.}
+Take $k=120$ and five blocks of size $111$ indexed cyclically.
+Profile $P_i$ uses $90$ vertices in block $i$, $30$ in the next
+block and none elsewhere. Here $w_i=21$ and $e_i=48$.
+Every pair of distinct profiles costs at least $96$ in \eqref{p},
+above the budget $90$. For $I=\{1,3,5\}$ the triple cost is just
+$18$ in block 1 and zero elsewhere. In fact block 1 has entries
+$(90,30,0)$ and every other block has at most one positive entry
+among the three. We can take $P_2$ as the last profile. Lemma~\ref{three}
+therefore gives a seven-row obstruction. This example uses block
+sizes below $k$.
+
+\paragraph{The Fano arrangement can still be needed by the algorithm.}
+For $k=800$ take three blocks of size $652$ and all cyclic rotations
+of $(450,350,0)$. Here $w_i=202$ and $e_i=46$. Each pair of
+distinct profiles costs $2\cdot46+3\cdot350/2=617$.
+The triple costs $3\cdot296=888$. Both exceed $600$, whereas the
+off-diagonal sum in each column is $350\le2w_i$.
+The Fano arrangement in Lemma~\ref{short} applies. These examples
+compare the sufficient tests used here and do not assert optimality
+among all realizations.
+
+\section{Scope and checks}
+As in \cite{Three}, the bound holds for families retaining more than
+$6/7$ of each occurring profile class under the stated block hypotheses.
+A single uniformly random blockwise permutation carries any seven rows
+of the completion into the original family with positive probability
+by the union bound. Pull back their transversal and apply the theorem
+to the completion. If only seven distinct rows are tested, take the
+maximum of the bound and six, by extending smaller subfamilies whenever
+there are at least seven edges.
+
+The additional program \texttt{witness.py} produces transversal counts
+or actual seven-row witnesses without an arithmetic solver.
+The tests in \texttt{check.py} cover 78,670 local assignments and 5,160
+families. Only the finite selection check and the local vertex enumeration
+enter the proof. OpenAI Codex developed the argument, programs and
+text. Separate AI agents performed adversarial checks. Human review
+is invited.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2.5pt}\raggedright
+\bibitem{Problem} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/problem/644}{Problem 644}.
+\bibitem{FKW} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$}.
+\emph{Discrete Mathematics} \textbf{207} (1999), 277--284.
+\bibitem{Plasma} Plasma AI,
+\href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_644/large_block_profiles.md}{Large block profiles}.
+Research notes on problem 644.
+\bibitem{Moreno} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/profiles/profiles.tex}{Integer bounds for local transversals in block families}.
+Research note, 26 December 2026.
+\bibitem{Three} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-644-three-blocks/blob/af7ad4a9e9bd52f271ec91a11d7d71d00075d742/threeblocks.pdf}{Seven edges in three arbitrary blocks}.
+Research note, 27 December 2026, Lemmas 2 and 3.
+\end{thebibliography}
+\end{document}

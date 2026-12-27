@@ -29,6 +29,16 @@ Independent AI reviewers received the mathematical arguments without a proposed 
 
 The public programs generate concrete transversals or actual rows and verify them directly. The stored examples are small representatives of each branch encountered. The numerical experiments illustrate the proof. No exhaustive search over large families or human review is claimed.
 
+## Extending the selection to many blocks
+
+The [second paper](largeblocks/largeblocks.pdf) allows any number of blocks of size at least $3k/4$. A smaller block is admissible when every occupancy is at most half its size and a smaller block of size two has zero occupancy. See also [Plasma AI on large blocks](https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_644/large_block_profiles.md) and the integer bounds cited above, which treat blocks of size at least $k$.
+
+For four or more blocks a pair selection can leave several residual columns. A saving in one column need not pay for the widths of the others. The five cyclic profiles in Section 6 make every pair too expensive. Three profiles suffice there. Even that test alone fails in a second example where the Fano arrangement works.
+
+The argument uses three pairs of positions and two copies of each of three profiles. An interval calculation and a flow construction realize the demands. Rounding needs a correction at $n=3v+2$ with all three entries equal to $2v+1$. Selecting the profiles reduces to at most six columns and three infeasibility questions over the reals. Several weaker relaxations did not give a decision within the exploratory time limits. The [published systems](largeblocks/selection.py) retain the sharper inner cost in the four-column case.
+
+Separate AI reviews covered the realization argument, the selection inequalities, their encoding, and the assembled manuscript. The [reproduction guide](largeblocks/README.md) separates the solver-dependent part of the proof from tests of the witness program.
+
 ## Next question
 
-For four or more blocks the argument selecting two profiles may leave several residual columns. An omission saving in one such column need not pay for the widths of the others. A further step would be to select the profiles jointly so that the total saving is large, or to construct a seven-row witness when every pair falls short.
+Can one allow a large occupancy in several small blocks at once? A profile can then have more than one entry above two thirds of the block size, and choosing its distinguished block no longer gives the off-diagonal estimates used by the selection lemma. The general problem also allows arbitrary subfamilies inside the profile classes.

@@ -16,7 +16,11 @@ The same bound holds if more than six sevenths of each occurring profile class a
 
 In [Moreno Ruiz's two-block result](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/profiles/profiles.tex), the maximum for $k\ge9$ is $\lfloor(3k+5)/4\rfloor$. Those examples lie in the present class, so the upper and lower bounds differ by at most one and agree for $k\equiv1\pmod4$, $k\ge9$.
 
-## Reproduce
+## Any number of blocks
+
+The [second paper](largeblocks/largeblocks.pdf) gives $\lfloor3k/4\rfloor+5$ for any number of blocks of size at least $3k/4$ and permits smaller blocks with restricted occupancy. Its [code and instructions](largeblocks/) include the finite checks used in that proof. The three-block result above has no size restriction and a smaller additive constant.
+
+## Reproduce the three-block result
 
 Use Python 3.10 or later, with assertions on. Only the standard library is required. Run in this directory.
 
