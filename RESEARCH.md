@@ -62,3 +62,15 @@ Changing the numerical scale alone left compatible profiles of intersection size
 A review caught a nonintegral point count in the repeated test of Lemma 6. Its last cut now uses a ceiling, which leaves the total below $57N+2$. The [certificate](offsets/certificates.json) and the [independent symbolic check](offsets/crosscheck.py) concern the last system of necessary inequalities. A feasible relaxation at a smaller coefficient would not by itself give a counterexample.
 
 A next question is how much more can be learned by tracking the joint intersections of all three replies and their common test edge, instead of projecting onto the individual sets of four or five anchors.
+
+## Arbitrary block sizes with a 67/100 occupancy cap
+
+The [fifth paper](cap/cap644.pdf) crosses the two-thirds threshold for the complete-profile model. It gives $\lfloor3k/4\rfloor+2s$ where $s$ counts nonlight blocks. It also applies when each occurring class has density greater than six sevenths.
+
+A universal sequence of fixed linear queries cannot enforce all seven Fano lines for unrestricted columns. For a line with positions $i<j<l$, put one in position $i$, the largest permitted values in $j,l$, and zeros elsewhere. If the query coefficients are nonnegative, the three coefficients on this line must sum to at least one. Summing over lines counts every pair once, but six queries give total allowance at most $9/2$. Cycling profiles and checking stationary marginal constraints on grids also left mixtures of a dense common part and alternating spikes.
+
+In the [mixed-triple search](cap/discover.py), 1,860 maximal intersecting systems fall into 41 orbits. The system selected for Lemma 2 handles both a high entry with a moderate companion and the reversed situation. At size 100 the demands 44 and 67 pass the continuous inequalities but fail the parity condition. This led to the cutoff .439 for automatic use of the asymmetric test.
+
+Minimizing the integrated positive part of $.75a-.372$ lets two later queries share a budget. The last query uses the actual third profile to enforce an integer total of at most $4n-2$ per block. An earlier argument incorrectly counted a saved unit when the zero cutoff was active. The proof now treats that case separately. Exact arithmetic and the integer construction are in [check.py](cap/check.py). Separate adversarial AI reviews examined the two local systems, the aggregate argument and the final paper.
+
+The next issue is to handle larger occupancies. For instance, extending the present thresholds unchanged would lose the bound on the mass of peaks in Lemma 4. Another issue is to avoid a loss per block, especially when there are linearly many small blocks. Neither extension is claimed.

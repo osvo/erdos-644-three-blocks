@@ -14,6 +14,18 @@ $$
 
 The new paper improves the coefficient of the preceding result by $1/2108$. Section 6 uses 241 exact integer sums to exclude all 1,935,360 choices in the final system. The [verifier](offsets/check.py) uses only the Python standard library. The conjectured asymptotic coefficient $3/4$ and the general question on limits remain open in this work.
 
+## Occupancy at most 67/100
+
+[**Seven-edge transversals above two-thirds occupancy**](cap/cap644.pdf) · [Proof and reproducible checks](cap/)
+
+For complete profiles on arbitrary finite blocks, suppose every listed entry uses at most 67/100 of its block. Under the seven-edge hypothesis,
+
+$$
+\tau\le\lfloor 3k/4\rfloor+2s,
+$$
+
+where $s$ counts the blocks admitting occupancy above one half, together with blocks of size two admitting a nonzero entry. In particular, this gives the sharp coefficient $3/4$ for $s=o(k)$. Lemma 2 characterizes all integer demands for a system of supports built from nine forbidden triples.
+
 ## Previous unrestricted bound
 
 [**A 26/31 bound for seven-edge transversals**](unrestricted/unrestricted.pdf) · [Proof and code](unrestricted/)

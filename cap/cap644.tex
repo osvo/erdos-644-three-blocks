@@ -1,0 +1,473 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Seven-edge transversals above two-thirds occupancy},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Seven-edge transversals above two thirds}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\step}[1]{\par\smallskip\noindent{\small\sffamily\bfseries\color{sea}#1}\enspace}
+\clubpenalty=10000 \widowpenalty=10000
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 644\quad / \quad PARTIAL RESULT}\\[10pt]
+{\LARGE\bfseries\color{ink}Seven-edge transversals above\\[3pt] two-thirds occupancy}\\[9pt]
+{\large Juan Camilo Osorio Oviedo}\\[3pt]
+{\small 28 December 2026\quad$\cdot$\quad \hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Take all $k$-sets of any prescribed list of profiles on $m$ blocks.
+Suppose every seven or fewer members can be met by two points. If
+each profile uses at most $67/100$ of each block, we prove that
+$\floor{3k/4}+2m$ points meet the whole family. We reduce the number
+of blocks charged in the error. There is no lower bound on block size.
+Nine forbidden triples give an asymmetric test on two profiles.
+Selecting one profile by a truncated linear function allows us to pay
+for the last two rows of a Fano configuration together.
+\end{abstract}
+
+\section{Statement}
+Write $P_7$ for the condition that every subfamily of at most seven
+edges has a transversal of size at most two. Let $\tau$ denote the
+smallest size of a transversal of the entire family. Erd\H os problem
+644(i)~\cite{problem} asks whether the maximum of $\tau$ over all
+$k$-uniform families with $P_7$ is $(3/4+o(1))k$. The unrestricted
+question and the question on limits for other local tests remain
+open here.
+
+Let $k\ge1$, and partition the ground set into $m$ nonempty finite
+blocks $V_i$ of sizes $n_i$. A profile specifies integers $0\le x_i\le n_i$
+of sum $k$. For an arbitrary list of profiles take as edges all sets
+of the listed profiles, where $x_i$ counts the points in $V_i$.
+Call a block \emph{light} if every profile uses at most half
+its points, and in the case $n_i=2$ every entry there is zero.
+Let $s$ be the number of blocks that are not light.
+
+\begin{theorem}\label{main}
+Assume $P_7$. If every entry in every listed profile satisfies
+$100x_i\le67n_i$, then
+\[
+                     \tau\le \floor{3k/4}+2s .
+\]
+The bound holds also for a family retaining more than six sevenths of
+the sets of each listed profile and having no other edges.
+\end{theorem}
+
+For $s=o(k)$ the coefficient is sharp. For large $k$ take a single
+block of $N=\ceil{7k/4}-1$ points and all its $k$-sets. Among seven
+rows some point occurs five or more times, since $7k>4N$.
+The two remaining rows intersect. Shorter lists extend by repetition,
+and $\tau=N-k+1=\ceil{3k/4}$.
+
+For the density assertion, complete each occurring profile. Any list
+of at most seven rows in this completion can be moved into the
+given family by a common permutation within each block. Choose the
+permutations independently and uniformly. Each row has probability
+less than $1/7$ of missing the family. Thus the completion satisfies
+$P_7$ and its transversal suffices. For the convention testing exactly
+seven distinct edges take the maximum of the bound and six.
+
+\step{Background.}
+For the general problem see~\cite{FKW}. We use the profile framework
+of~\cite{plasma,M}. A balanced profile with all entries at most two
+thirds of their blocks can supply three copies on a Fano line with
+empty common intersection~\cite[\S2]{M}. At a larger entry a triple
+intersection is forced, even when that block is very small.
+Earlier results cover three arbitrary blocks~\cite{O} and any number
+of blocks of size at least $3k/4$, with light blocks also allowed
+there~\cite{L}. Here the sizes are arbitrary, including for blocks
+used above two thirds. We need only the two local realization lemmas
+of~\cite{O}. The asymmetric test and the simultaneous choice of the
+last two profiles are given below.
+
+\section{Queries and realizations}
+Suppose a complete family violates \cref{main}. In each block write
+$n$ for its size and $a,b,c,d$ for the fractions used by profiles
+$A,B,C,D$. All decimals are exact. Integrate functions on the block
+indices with weights $n_i/k$, so $\int a=\int b=1$ and similarly
+for the other profiles. The total mass need not be one.
+
+A \emph{query} $q$ is a vector with $0\le q\le1$ and $\int q\le.75$.
+In each nonlight block forbid $\min(n,\ceil{nq}+1)$ points. This
+uses at most $\floor{.75k}+2s$ points overall, so some edge avoids
+them. Its profile has count at most
+\begin{equation}\label{query}
+                 \max(0,n-\ceil{nq}-1).
+\end{equation}
+In particular, a positive count saves a full point relative to
+$n(1-q)$. In light blocks we forbid nothing and use the half bound
+directly. Once a profile has been chosen we may take any
+representative of it.
+
+Construct seven rows with those profiles, allowing repetitions.
+The support of a point is the set of rows containing it. We seek
+one system of allowed supports, fixed across the blocks, in which
+no two supports cover all seven rows. A realization in every block
+then contradicts $P_7$.
+
+\step{Two known systems.}
+We recall the precise implications of~\cite[Lemmas 2 and 3]{O}.
+\begin{enumerate}[label=(\roman*),itemsep=3pt]
+\item Label rows by $1,\ldots,7$ and take as lines the triples
+with binary xor zero. If the row counts in a block sum to at most
+$4n-2$ and the counts on each line sum to at most $2n$, they can
+be realized so that every point misses a line. Any two lines meet.
+\item For profiles $A,B$ define
+\begin{equation}\label{pairprice}
+ p(a,b)=\max\{0,1.5(a+b)-1,\ 1.5(a+b+\max(a,b))-2\}.
+\end{equation}
+If $p\le1$ in every block and $\int p\le.75$, query $p$.
+Use three copies of each profile and one of the reply.
+The cited matching lemma requires that the seventh count be at
+most $n-\ceil{np}$, reduced by one when $n=3v+2$ and
+$na=nb=2v+1$ for an integer $v\ge0$. In that case $np=n-1$.
+Thus \eqref{query} suffices, including at zero.
+In a light block $p\le.5$, and the exceptional case cannot
+occur. This gives a contradiction.
+\end{enumerate}
+
+\section{An asymmetric system on seven rows}
+Encode a support by a binary mask with bits $0,\ldots,6$ in row
+order. Define
+\[
+ \mathcal T=\{13,22,35,37,38,42,49,67,100\}.
+\]
+Use the following union, identifying a mask with its support and
+taking complements in the seven positions,
+\[
+ \{S: |S|\le3,\ S\notin\mathcal T\}\ \cup\
+       \{\overline{T}: T\in\mathcal T\}.
+\]
+The triples in $\mathcal T$ intersect pairwise, as one can check
+on the list. Hence two allowed supports cannot cover all rows.
+Deleting incidences preserves admissibility.
+
+\begin{lemma}\label[lemma]{tiles}
+Let the first three demands be $x$ and the last four be $y$,
+integers between $0$ and $n$. Put $h=n-x$. The above system
+admits a realization if and only if
+\begin{equation}\label{tilecone}
+       4y\le3n,\qquad 3x+4y\le4n,\qquad
+       6h-5y\ge0,\qquad 6h-5y\ne1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For necessity, an allowed mask has at most three bits among the last
+four and at most four bits in total. Give the bits, from bit zero
+onwards, weights $(2,2,2,1,1,2,1)$. Every allowed mask has weight
+at most six. Its signature is the pair of parities of its intersection
+sizes with masks $13$ and $22$. The weight-six masks are
+$7,27,60,78,85,105,114$, all of signature $(0,0)$. At weight five no
+allowed mask has signature $(1,1)$, by inspection of the list above.
+If $6(n-x)-5y=1$, the total weight $6x+5y$ forces just one mask of
+weight five and all the others of weight six. Yet $y$ is odd and
+both parity checks count $2x+y$ incidences, a contradiction.
+
+For sufficiency, in the following table each mask uses one point. Superscripts are
+multiplicities. In each row the counts dominate the demands by
+direct addition of bits. Delete excess incidences.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$n$&$x$&$y$&Masks\\
+\midrule
+1&1&0&$7$\\
+2&0&1&$114,\ 89$\\
+3&1&2&$114,\ 105,\ 60$\\
+4&1&3&$114,\ 105,\ 90,\ 60$\\
+6&2&4&$114,\ 105,\ 90,\ 85,\ 60^2$\\
+9&4&6&$114^2,\ 105^2,\ 85,\ 78,\ 60^2,\ 27$\\
+11&4&8&$114^2,\ 105^3,\ 90^2,\ 85,\ 60^3$\\
+12&4&9&$114^3,\ 105^3,\ 92,\ 90,\ 89,\ 60^3$\\
+14&5&10&$114^4,\ 105^3,\ 92,\ 89,\ 78,\ 60^3,\ 27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call these nine constructions tiles. We can pad with copies of
+$(1,1,0)$ and delete any excess. This deals with $y=0$ and also
+with $y=1$, when $h\ge2$ and we start with $(2,0,1)$.
+
+Suppose $y\ge2$. If $h>y$, increase $x$ to $n-y$, so $h=y$.
+The inequalities still hold. Put $j=y-h\ge0$. We have
+\[
+  y\ge6j,\qquad y\ne6j+1,\qquad x\ge4j,\qquad n\ge\ceil{4y/3}.
+\]
+If $y\le9j$, express $y$ as a sum of $j$ terms from
+$\{6,8,9\}$. Indeed, the increment over $6j$ can be zero or any
+integer from $2$ to $3j$, by using threes, replacing a three and
+a remainder one by two twos when needed. The corresponding tiles
+have total $x$-count $4j$ and total size $y+3j$. The identity
+$n=x+y-j$ shows that padding gives the required counts.
+
+If $y>9j$, set $z=y-9j$. For $z\ge2$, take $j$ copies of
+$(12,4,9)$ and decompose $z$ into threes and at most one two
+or four. The tiles for $z$ use $\ceil{4z/3}$ points with first
+demands $\ceil{z/3}$. For $z=1$, necessarily $j\ge1$.
+Replace the last nine and the one together by the tile $(14,5,10)$.
+In either case the total size is $\ceil{4y/3}$ and the difference
+between this size and the first demand is $y-j=h$. Pad to $n$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{rtest}
+For every profile $A$ we have $\int r(a)>.75$, where
+\[
+ r(a)=
+ \begin{cases}
+  0,&a\le.439,\\
+  \max(.75a,1.2a-.2),&a>.439.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Otherwise query $r(a)$ and call the reply $B$. Write $x=na$, $y=nb$.
+In a light block \eqref{tilecone} holds since $6(n-x)-5y\ge n/2$
+and $n=1,2$ allows only zero counts. In any other block with
+$a>.439$, \eqref{query} gives \eqref{tilecone}, with
+$6(n-x)-5y\ge5$ if $y>0$.
+
+For $a\le.439$ use $b\le.67$. The first two inequalities hold and
+$6(n-x)-5y\ge .016n$. If this difference equals $1$, then $n\le62.5$,
+$y=6j+1$ and $n-x=5j+1$ for some integer $j\ge0$.
+The second inequality of \eqref{tilecone} gives $n\ge9j+1$.
+As $x<4n/9$ we have $n<9j+1.8$, so $n=9j+1$.
+Then $b=2/3+1/(3n)>.67$. This contradiction excludes the exception.
+\Cref{tiles} now contradicts $P_7$.
+\end{proof}
+
+\section{Choosing the first two profiles}
+Set
+\[
+             g(x)=\min(.75x,.372),\qquad f(x)=.75x-g(x).
+\]
+Choose $A$ minimizing $\int f(a)$, equivalently maximizing $\int g(a)$.
+Let $H$ be the mass of $\{a>.66\}$.
+If $H\le.68$, use the query $q=.75a$. Otherwise use
+\begin{equation}\label{policy}
+ q=\begin{cases}
+ .75a & a\le.439,\\
+ \max(.75a,.34) & .439<a\le.66,\\
+ .75a-\Delta & a>.66 ,
+ \end{cases}
+\end{equation}
+where $\Delta$ makes $\int q=.75$. The middle region has mass at
+most $(1-.66H)/.439$ by $\int a=1$, so
+\[
+         0\le\Delta\le .01075(1/H-.66)/.439<.020 .
+\]
+Let $B$ be the reply. We have $b\le 1-q$ everywhere, since on light
+blocks $q\le.375$. From $q\ge.75a-.020$ and the cap we obtain
+\begin{equation}\label{est}
+   2a+b\le2,\qquad a+2b\le2,\qquad a+b\le 1.1875.
+\end{equation}
+Indeed $2a+b\le1.02+1.25a$, and $q\ge a/2$ in both policies.
+Thus $p\le1$, so $\int p>.75$ by the matching test.
+
+\begin{lemma}\label[lemma]{peaks}
+Write $M=\max(a,b)$. The function
+\[
+                  L=(M-.33)\,\mathbf1_{\{M>.66\}}
+\]
+satisfies $\int L\le.75$.
+\end{lemma}
+\begin{proof}
+When $H\le.68$ we have $\int L\le.34(.68+1/.66)<.75$ by
+$\int b=1$. Otherwise we claim
+\begin{equation}\label{cert}
+ L+1.05r(a)+2.75(f(b)-f(a))+.625p(a,b)
+                  \le .94a+1.055b .
+\end{equation}
+For clarity, the table gives closed regions containing the three
+cases of \eqref{policy}, splitting the second at the kink of $f(a)$.
+Use the extension from the specified case on its boundary.
+Put $r_*=\max(.75a,1.2a-.2)$.
+\begin{center}
+\begin{tabular}{cclccr}
+\toprule
+$a$ range & Upper bound on $b$ & Bound on $L$ & $r$ & Vertices & Minimum slack\\
+\midrule
+$[0,.439]$& $.67$& $\pos{b-.33}$ & $0$ & 4 & $0$\\
+$[.439,.496]$& $\min(.66,1-.75a)$ & $0$ & $r_*$ & 5 & $127/30000$\\
+$[.496,.66]$& $1-.75a$ & $0$ & $r_*$ & 4 & $641/50000$\\
+$[.66,.67]$& $.525$ & $a-.33$ & $r_*$ & 4 & $141/20000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row, $b\ge0$ and the left minus the right in \eqref{cert}
+with the indicated replacements is convex, since $f(a)$ is affine
+there. Check both endpoints of the $a$ range with $b=0$ and at its
+upper bound, and the additional vertex $(34/75,.66)$ in the second
+row. Substitution gives the last column, with slack measured as
+right minus left. Integration, \cref{rtest} and the choice of $A$ give
+\[
+           \int L < .94+1.055-.75(1.05+.625)=.73875 .
+\]
+\end{proof}
+
+\section{Paying for two more profiles}
+At the Fano positions $1,\ldots,7$ use profiles
+\[
+                         D,\ C,\ A,\ B,\ A,\ B,\ A .
+\]
+The line types are $AAB,AAC,ABD,ACD,BBC$.
+For $c\le\min(.67,1-L)$ and $d\le.67$, all line bounds hold.
+Indeed, \eqref{est} treats $AAB,ABD$. If $M\le.66$, the cap
+treats the others. For $M>.66$ use $c\le1.33-M$,
+so $2M+c\le2$ and $a+c+d\le2$.
+
+It remains to secure the total. Define
+\[
+ V=3a+2b-2,\qquad F=\pos{V-\max(.33,L)},\qquad
+ R=\begin{cases}
+ \max(.33,L)& F>0,\\
+ L& F=0 .
+ \end{cases}
+\]
+We will find a query $u$ for $C$ and a budget $v$ for $D$, both
+of integral at most $.75$, such that
+\begin{equation}\label{joint}
+      u\ge L,\qquad \max(.33,u)+v\ge V.
+\end{equation}
+Here $.33$ comes from the cap on $c$. Since $a\le.67$ and
+$a+b\le1.1875$ we have $0\le F\le.715$.
+
+If $\int F\le.75$, take $u=L$, $v=F$ by \cref{peaks}.
+Assume henceforth that $\int F>.75$.
+
+\step{The minimum initial cost.}
+Where $R>0$ we have
+\[
+                        a+b\ge.66+.73F.
+\]
+This holds for $F=0$ by the definition of $L$. For $F>0$, put
+$z=a+b$ and use $F\le 2z-1.66$ and $z\le1.1875$, so that
+$.66+.73(2z-1.66)\le z$. Consequently
+\[
+                  \int R\le \frac{.34}{.66}(2-.73\cdot.75)<.75.
+\]
+
+\step{The combined cost.}
+We claim
+\begin{equation}\label{combined}
+                 R+F\le3a-2q+g(b)-g(a).
+\end{equation}
+Where $F>0$ the left side equals $V$. For $b\ge.496$ use
+$g(b)\ge g(a)$ and $b\le1-q$. For $b\le.496$ use
+\[
+             2q+1.25b+g(a)\le1.005+.620+.372<2,
+\]
+since $q\le.5025$.
+
+Where $F=0$ the left side is $L$. If $a\le.439$, the right side is
+$.75a+g(b)$, which suffices since $g(b)=.372$ for $b>.66$.
+For $a>.439$ we have $3a-2q-g(a)\ge0$ from
+$q\le\max(.75a,.34)$. If $b>.66$ we have $g(b)=.372$.
+If $a>.66$ then $3a-2q-g(a)\ge1.5a-.372>.34$.
+This proves \eqref{combined} in all cases.
+The maximality of $\int g(a)$ now gives
+\[
+                         \int(R+F)\le3-2\int q=1.5 .
+\]
+
+\step{Splitting the cost.}
+Set $\theta=.75/\int F\in[1/2,1)$ and choose
+\[
+                 u=R+(1-\theta)F,\qquad v=\theta F .
+\]
+Both are in $[0,1]$ since $R\le.34$ and $F\le.715$.
+The integral of $v$ is $.75$ and that of $u$ is at most $.75$.
+This gives \eqref{joint}, using $R+F=V$ where $F>0$.
+
+\step{The last integer query.}
+For either choice of budgets, take $C$ by querying $u$. We have
+$c\le1-\max(.33,u)$, also in light blocks since there $L=0$,
+$F\le.17$ and $u\le.33+.17/2$. Thus
+\[
+                   3a+2b+c\le 3+v .
+\]
+For $D$ forbid exactly the following integer number of points in
+each nonlight block, using the actual entry of $C$,
+\begin{equation}\label{last}
+                 \min\{n,\ \pos{3na+2nb+nc-3n+2}\}.
+\end{equation}
+This is at most $nv+2$, so a reply exists. When the minimum
+does not truncate the second argument, the seven counts sum to
+at most $4n-2$. Otherwise $d=0$. For $b>0$, \eqref{query} gives
+$b\le1-q-1/n$ and hence
+\[
+  3a+2b+c\le 3a-2q+2+.67-2/n\le 1.045+2.67-2/n.
+\]
+For $b=d=0$ the bound $3a+c\le2.68$ suffices for $n\ge2$, and
+$n=1$ permits only zeros. In a light block $7\floor{n/2}\le4n-2$
+for $n\ge3$, and all counts are zero for smaller sizes.
+The Fano realization therefore contradicts $P_7$ and proves
+\cref{main}. \hfill$\square$
+
+\section{Reproducibility}
+The companion \texttt{check.py} verifies the supports, nine tiles,
+polygon margins, line types and numerical bounds with integer and
+rational arithmetic. It includes an implementation of \cref{tiles}
+and tests all $32\,322$ triples satisfying \eqref{tilecone} with
+$1\le n\le56$. The finite test illustrates the construction.
+The decomposition proof establishes it for every $n$.
+The linear programs and searches used to find the inequalities
+are unnecessary for verification.
+
+\medskip
+\noindent\phantomsection\label{credit}\textbf{Contributions and AI use.}
+Juan Camilo Osorio Oviedo commissioned the investigation and
+authorized the submission. OpenAI Codex developed the argument,
+text and code. Separate AI agents conducted adversarial reviews.
+Human peer review and verification in a proof assistant remain
+outstanding.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{problem} T. F. Bloom,
+\href{https://www.erdosproblems.com/644}{Erd\H os problem 644}.
+See also the \href{https://erdosproblemaday.com/problem/644}{problem page and submissions}.
+\bibitem{FKW} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$},
+\emph{Discrete Math.} 207 (1999), 277--284.
+\bibitem{plasma} Plasma AI,
+\href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_644/block_profile_families.md}{Block profile families}.
+Research notes on problem 644.
+\bibitem{M} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/master/profiles/profiles.tex}{Integer bounds for local transversals in block families}.
+Research note, 26 December 2026.
+\bibitem{O} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-644-three-blocks/blob/af7ad4a9e9bd52f271ec91a11d7d71d00075d742/threeblocks.pdf}{Seven edges in three arbitrary blocks}.
+Research note, December 2026. See the Fano and matching lemmas.
+\bibitem{L} J. C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-644-three-blocks/blob/d956819907292e44cd6a05f0eea1d001696ea609/largeblocks/largeblocks.pdf}{Six columns suffice for large-block transversals}.
+Research note, December 2026.
+\end{thebibliography}
+\end{document}
